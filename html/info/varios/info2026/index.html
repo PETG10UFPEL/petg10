@@ -98,7 +98,15 @@ figure.fig figcaption{font-size:.9rem; color:var(--muted); margin-top:.5rem}
 .etapas li::before{content:counter(et); font:800 1.2rem/2.6rem var(--f-head); text-align:center;
   width:2.6rem; height:2.6rem; border-radius:50%; background:var(--acc); color:var(--surface)}
 .grafico{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem}
-.grafico svg{min-width:640px; width:100%; height:auto; font-family:var(--f-head)}
+.grafico svg{width:100%; height:auto; display:block; font-family:var(--f-head)}
+.grafico{cursor:zoom-in; position:relative}
+.ampliar{display:none; font:600 .85rem var(--f-head); color:var(--acc); margin:.5rem 0 0}
+@media (max-width:760px){.ampliar{display:block} .grafico{overflow:hidden; padding:.5rem}}
+.zoom{position:fixed; inset:0; z-index:100; background:#fff; display:none; align-items:center; justify-content:center}
+.zoom.aberto{display:flex}
+.zoom svg{flex:none; width:96vw; height:auto; max-height:96vh; font-family:var(--f-head)}
+@media (orientation:portrait) and (max-width:760px){.zoom svg{width:min(88vh,180vw); max-height:none; max-width:none; transform:rotate(90deg)}}
+.zoom .fechar{position:fixed; top:12px; right:12px; z-index:101; font:600 1rem var(--f-head); background:var(--acc); color:#fff; border:0; border-radius:8px; padding:.55rem .9rem; min-height:44px}
 .numeros{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem}
 .numero{padding:1.1rem 0; border-top:3px solid var(--acc)}
 .numero b{display:block; font:800 2.2rem/1.1 var(--f-head)}
@@ -118,7 +126,15 @@ figure.fig figcaption{font-size:.9rem; color:var(--muted); margin-top:.5rem}
 .mito h4{font-size:.95rem; margin-bottom:.3rem}
 @media (max-width:640px){.mito{grid-template-columns:1fr}}
 .sintese-mapa{overflow-x:auto}
-.sintese-mapa svg{min-width:640px; width:100%; height:auto; font-family:var(--f-head)}
+.fluxo{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem; position:relative}
+.fluxo .etapa{background:var(--surface); border:1.5px solid var(--acc); border-radius:12px; padding:1rem 1.1rem; position:relative}
+.fluxo .etapa.fim{border:2.5px solid var(--acc-2)}
+.fluxo h3{font-size:1.1rem; margin:0 0 .5rem; text-align:center}
+.fluxo ul{list-style:none; margin:0; padding:0; text-align:center; font:400 .95rem/1.5 var(--f-head); color:var(--muted)}
+.fluxo .etapa:not(:last-child)::after{content:"→"; position:absolute; right:-1.6rem; top:50%; transform:translateY(-50%); font:700 1.4rem var(--f-head); color:var(--muted)}
+.sintese-frase{color:var(--muted); font:400 .95rem var(--f-head); margin-top:1rem}
+@media (max-width:760px){.fluxo{grid-template-columns:1fr; gap:1.8rem}
+ .fluxo .etapa:not(:last-child)::after{content:"↓"; right:auto; left:50%; top:auto; bottom:-1.75rem; transform:translateX(-50%)}}
 .q{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.3rem 1.4rem; margin:1.2rem 0}
 .q-head{font:600 .85rem var(--f-head); color:var(--muted)}
 .q p.enun{font-weight:600}
@@ -317,7 +333,7 @@ html{scroll-padding-top:64px}
   </div>
   <div class="wide">
     <h3>Seis resultados de 2026 na mesma régua</h3>
-    <div class="grafico">
+    <div class="grafico" role="button" tabindex="0" aria-label="Ampliar o gráfico de resultados">
       <svg viewBox="0 0 760 390" role="img" aria-label="Gráfico de efeitos com intervalos de confiança de seis estudos de 2026 em escala logarítmica">
         <text x="20" y="26" class="svg-ink" font-size="15" font-weight="700">Ponto = efeito estimado; barra = IC 95%; linha tracejada = 1 (sem diferença)</text>
         <g class="svg-line" stroke-width="1">
@@ -360,6 +376,7 @@ html{scroll-padding-top:64px}
         <text x="20" y="382" class="svg-muted" font-size="11.5">Escala logarítmica. Leia sempre junto com o evento: menos cicatrização é ruim; menos lesão é bom.</text>
       </svg>
     </div>
+    <p class="ampliar">Toque no gráfico para ampliar (abre em tela cheia, na horizontal).</p>
     <p style="font-size:.9rem;color:var(--muted);margin-top:.6rem">Fontes: <cite class="ref" data-ref="arundel2026a">[8]</cite>, <cite class="ref" data-ref="arundel2026b">[11]</cite>, <cite class="ref" data-ref="walker2026">[10]</cite>, <cite class="ref" data-ref="lagrand2026">[13]</cite>, <cite class="ref" data-ref="moeini2026">[14]</cite>, <cite class="ref" data-ref="latimer2026">[7]</cite>.</p>
   </div>
 </section>
@@ -513,26 +530,13 @@ html{scroll-padding-top:64px}
   <div class="wide">
     <h2>Síntese</h2>
     <div class="sintese-mapa">
-      <svg viewBox="0 0 760 230" role="img" aria-label="Mapa-resumo: do ensaio randomizado de 1948 à aplicação no telemonitoramento">
-        <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-        <g fill="none" stroke="var(--acc)" stroke-width="1.5">
-          <rect x="10" y="40" width="160" height="150" rx="10"/><rect x="200" y="40" width="160" height="150" rx="10"/>
-          <rect x="390" y="40" width="160" height="150" rx="10"/><rect x="580" y="40" width="170" height="150" rx="10" stroke="var(--acc-2)" stroke-width="2.5"/>
-        </g>
-        <g stroke="var(--muted)" stroke-width="1.5" marker-end="url(#seta)">
-          <line x1="172" y1="115" x2="196" y2="115"/><line x1="362" y1="115" x2="386" y2="115"/><line x1="552" y1="115" x2="576" y2="115"/>
-        </g>
-        <g font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">
-          <text x="90" y="68">Origem</text><text x="280" y="68">Conceitos</text><text x="470" y="68">Como ler</text><text x="665" y="68">Aplicação</text>
-        </g>
-        <g font-size="12" fill="var(--muted)" text-anchor="middle">
-          <text x="90" y="100">Ensaio de 1948</text><text x="90" y="120">Cochrane, 1993</text><text x="90" y="140">MBE, 1996</text>
-          <text x="280" y="100">Randomização</text><text x="280" y="120">RR, OR, HR</text><text x="280" y="140">IC 95%</text><text x="280" y="160">Não inferioridade</text>
-          <text x="470" y="100">Qual o evento?</text><text x="470" y="120">Cruza o 1?</text><text x="470" y="140">Quem e quantos?</text><text x="470" y="160">Serve aqui?</text>
-          <text x="665" y="100">4 condutas caíram</text><text x="665" y="120">4 ganharam força</text><text x="665" y="140">Telemonitoramento</text><text x="665" y="160">Casos do SUS</text>
-        </g>
-        <text x="10" y="220" font-size="12" fill="var(--muted)">Do sorteio de 1948 à decisão no SUS: a mesma pergunta, "funciona, para quem e a que custo?".</text>
-      </svg>
+      <div class="fluxo">
+        <div class="etapa"><h3>Origem</h3><ul><li>Ensaio de 1948</li><li>Cochrane, 1993</li><li>MBE, 1996</li></ul></div>
+        <div class="etapa"><h3>Conceitos</h3><ul><li>Randomização</li><li>RR, OR, HR</li><li>IC 95%</li><li>Não inferioridade</li></ul></div>
+        <div class="etapa"><h3>Como ler</h3><ul><li>Qual o evento?</li><li>Cruza o 1?</li><li>Quem e quantos?</li><li>Serve aqui?</li></ul></div>
+        <div class="etapa fim"><h3>Aplicação</h3><ul><li>4 condutas caíram</li><li>4 ganharam força</li><li>Telemonitoramento</li><li>Casos do SUS</li></ul></div>
+      </div>
+      <p class="sintese-frase">Do sorteio de 1948 à decisão no SUS: a mesma pergunta, "funciona, para quem e a que custo?".</p>
     </div>
   </div>
 </section>
@@ -676,7 +680,17 @@ html{scroll-padding-top:64px}
 </section>
 </main>
 
+<div class="zoom" id="zoom" role="dialog" aria-label="Gráfico ampliado"><button class="fechar" type="button" id="zoom-fechar">Fechar ✕</button></div>
 <script>
+{
+  const g=document.querySelector('.grafico'), z=document.getElementById('zoom');
+  const abrir=()=>{ z.querySelector('svg')?.remove(); z.append(g.querySelector('svg').cloneNode(true)); z.classList.add('aberto'); document.body.style.overflow='hidden'; };
+  const fechar=()=>{ z.classList.remove('aberto'); document.body.style.overflow=''; };
+  g.addEventListener('click',abrir);
+  g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrir(); } });
+  z.addEventListener('click',fechar);
+  addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
+}
 function figFallback(img){
   const fig = img.closest('figure'); if(!fig) return;
   const tipo = fig.dataset.tipo === 'fotografica' ? 'Fotografia sugerida' : 'Imagem a gerar (prompt)';
