@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O que mudou no cuidado de feridas crônicas em 2026 — infográfico didático</title>
+<meta name="claude:search" content="Infográfico didático em português sobre as evidências de 2026 em feridas crônicas, para estudantes de graduação em saúde. Explica ensaio randomizado, revisão Cochrane, RR, OR, HR e intervalo de confiança, com gráfico de efeitos, casos brasileiros e internacionais, quiz interativo e perguntas socráticas. Página longa em tons de pele e azul-petróleo, no estilo de material de estudo.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* Paleta: tons de pele e tecido (terracota, rosado) com azul-petróleo de enfermagem */
+:root{
+  --paper:#FAF6F2; --surface:#FFFFFF; --ink:#1F2A33; --muted:#5B6670;
+  --line:#E2D7CE; --acc:#1E5A6B; --acc-2:#B5603A; --acc-soft:#F4E7DE;
+  --ok:#2E7D4F; --bad:#B23A3A;
+  --f-head:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Literata", Georgia, "Times New Roman", serif;
+  --w-text:42rem; --w-wide:72rem;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181B; --surface:#1E2328; --ink:#ECE6E1; --muted:#A9B0B6;
+    --line:#33393F; --acc:#6FB3C4; --acc-2:#E39A6E; --acc-soft:#2B2522;
+    --ok:#6CC28F; --bad:#E07B7B;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181B; --surface:#1E2328; --ink:#ECE6E1; --muted:#A9B0B6;
+  --line:#33393F; --acc:#6FB3C4; --acc-2:#E39A6E; --acc-soft:#2B2522;
+  --ok:#6CC28F; --bad:#E07B7B;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font:400 1.075rem/1.72 var(--f-body)}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc-2); outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f-head); line-height:1.15; margin:0 0 .6em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem); font-weight:800}
+h3{font-size:1.25rem; font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:var(--w-text); margin:0 auto; padding:0 1.25rem}
+.wide{max-width:var(--w-wide); margin:0 auto; padding:0 1.25rem}
+section{padding:3.5rem 0; border-top:1px solid var(--line)}
+.intro{color:var(--muted); font-size:1.1rem}
+cite.ref{font-style:normal; white-space:nowrap}
+cite.ref a{color:inherit; text-decoration:underline dotted; text-underline-offset:3px}
+figure.fig{margin:1.5rem 0}
+figure.fig figcaption{font-size:.9rem; color:var(--muted); margin-top:.5rem}
+.fig-ph{border:2px dashed var(--line); border-radius:10px; padding:1rem 1.1rem;
+  background:var(--surface); font:400 .88rem/1.5 var(--f-head); color:var(--muted); min-height:9rem}
+.fig-ph strong{color:var(--ink)}
+.fig-ph .tag{display:inline-block; font-weight:700; padding:.1rem .5rem; border-radius:4px;
+  background:var(--acc-soft); color:var(--acc); margin-bottom:.4rem}
+.capa{padding:4rem 0 3rem; border:0}
+.capa h1{font-size:clamp(2.2rem,5.5vw,4rem); font-weight:800; letter-spacing:-.02em; max-width:18ch}
+.capa .sub{font-size:1.25rem; max-width:38rem}
+.capa .meta{font:500 .95rem var(--f-head); color:var(--muted)}
+.logos{display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.5rem; margin-bottom:1.5rem;
+  background:#fff; border-radius:12px; padding:.6rem 1rem; width:fit-content; max-width:100%}
+.logos img{display:block; height:auto; min-width:0}
+.logo-projetos{width:min(100%,26rem)} .logo-ufpel{width:7rem}
+.pdf-link a{display:inline-block; font:600 1rem var(--f-head); background:var(--acc); color:#fff;
+  text-decoration:none; padding:.6rem 1.1rem; border-radius:8px}
+.pdf-link a:hover{filter:brightness(1.1)}
+.rodape-inst{display:flex; flex-wrap:wrap; align-items:center; gap:1rem; justify-content:space-between}
+.rodape-inst .logos{margin:0}
+.objetivos ul{padding-left:1.2rem}
+.objetivos li{margin:.35rem 0}
+.origem-box{display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); gap:2rem;
+  background:var(--surface); border-left:8px solid var(--acc-2); padding:2rem; border-radius:0 14px 14px 0}
+.origem-ano{font:800 clamp(3.5rem,9vw,6rem)/1 var(--f-head); color:var(--acc-2)}
+.origem-local{font:600 1rem var(--f-head); color:var(--muted)}
+.origem-box dl{display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem; margin:0}
+.origem-box dt{font:700 .95rem var(--f-head)}
+.origem-box dd{margin:0}
+@media (max-width:640px){.origem-box{grid-template-columns:1fr; padding:1.4rem}}
+.timeline{list-style:none; margin:2rem 0 0; padding:0; position:relative}
+.timeline::before{content:""; position:absolute; left:4.6rem; top:.4rem; bottom:.4rem; width:2px; background:var(--line)}
+.timeline li{display:grid; grid-template-columns:4.6rem 1fr; gap:1.4rem; padding:.55rem 0; position:relative}
+.timeline li::after{content:""; position:absolute; left:calc(4.6rem - 5px); top:1.05rem;
+  width:12px; height:12px; border-radius:50%; background:var(--acc)}
+.timeline .ano{font:700 1rem var(--f-head); text-align:right; padding-top:.15rem}
+.conceitos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1.5rem}
+.conceito{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.4rem; display:flex; flex-direction:column}
+.conceito h3{color:var(--acc)}
+.conceito .definicao{border-left:3px solid var(--acc); padding-left:.8rem}
+.conceito .analogia{background:var(--acc-soft); border-radius:8px; padding:.7rem .9rem; font-size:.97rem}
+.conceito .confunda{font-size:.93rem; color:var(--muted); margin-top:auto}
+.etapas{counter-reset:et; list-style:none; padding:0}
+.etapas li{counter-increment:et; display:grid; grid-template-columns:2.6rem 1fr; gap:1rem; margin:1.1rem 0}
+.etapas li::before{content:counter(et); font:800 1.2rem/2.6rem var(--f-head); text-align:center;
+  width:2.6rem; height:2.6rem; border-radius:50%; background:var(--acc); color:var(--surface)}
+.grafico{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem}
+.grafico svg{min-width:640px; width:100%; height:auto; font-family:var(--f-head)}
+.numeros{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem}
+.numero{padding:1.1rem 0; border-top:3px solid var(--acc)}
+.numero b{display:block; font:800 2.2rem/1.1 var(--f-head)}
+.numero span{font-size:.95rem}
+.exemplos{display:grid; gap:1.2rem}
+.exemplo{background:var(--surface); border-radius:10px; padding:1.2rem 1.4rem; border:1px solid var(--line)}
+.casos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr)); gap:1.5rem}
+.caso{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.4rem}
+.caso .escopo{font:700 .85rem var(--f-head); color:var(--acc-2)}
+.caso dl{margin:0}
+.caso dt{font:700 .95rem var(--f-head); margin-top:.7rem}
+.caso dd{margin:0}
+.mito{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:1rem 0}
+.mito > div{padding:1rem 1.2rem}
+.mito .m{background:var(--surface)}
+.mito .f{background:var(--acc-soft)}
+.mito h4{font-size:.95rem; margin-bottom:.3rem}
+@media (max-width:640px){.mito{grid-template-columns:1fr}}
+.sintese-mapa{overflow-x:auto}
+.sintese-mapa svg{min-width:640px; width:100%; height:auto; font-family:var(--f-head)}
+.q{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.3rem 1.4rem; margin:1.2rem 0}
+.q-head{font:600 .85rem var(--f-head); color:var(--muted)}
+.q p.enun{font-weight:600}
+.q .alts{display:grid; gap:.5rem}
+.q button.alt{text-align:left; font:inherit; color:inherit; background:var(--paper);
+  border:1.5px solid var(--line); border-radius:8px; padding:.65rem .9rem; cursor:pointer}
+.q button.alt:hover:not([disabled]){border-color:var(--acc)}
+.q button.alt.certa{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.q button.alt.errada{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.q .exp{margin-top:.8rem; padding:.8rem 1rem; border-radius:8px; background:var(--acc-soft); font-size:.96rem}
+.placar{font:700 1.1rem var(--f-head); position:sticky; top:env(safe-area-inset-top,0px); background:var(--paper); padding:.6rem 0; z-index:2}
+.btn{font:600 1rem var(--f-head); background:var(--acc); color:var(--surface); border:0; border-radius:8px; padding:.6rem 1.1rem; cursor:pointer}
+.socratica{background:var(--surface); border-left:5px solid var(--acc); border-radius:0 12px 12px 0; padding:1.3rem 1.4rem; margin:1.3rem 0}
+.socratica .tipo{font:700 .85rem var(--f-head); color:var(--acc)}
+.socratica .pergunta{font:600 1.2rem/1.45 var(--f-body)}
+.socratica details summary{cursor:pointer; font:600 .95rem var(--f-head)}
+#referencias ol{list-style:none; padding:0}
+#referencias li{margin:.7rem 0; padding-left:1.5rem; text-indent:-1.5rem; font-size:.97rem}
+#referencias li:target{background:var(--acc-soft)}
+#creditos{font-size:.9rem; color:var(--muted)}
+nav.toc{font:500 .95rem var(--f-head)}
+nav.toc ol{columns:2 14rem; padding-left:1.2rem}
+.svg-ink{fill:var(--ink)} .svg-muted{fill:var(--muted)} .svg-acc{fill:var(--acc)}
+.svg-line{stroke:var(--line)} .svg-axis{stroke:var(--muted)} .svg-stroke-acc{stroke:var(--acc)}
+@media print{ .placar,.btn{display:none} section{break-inside:avoid-page} }
+.topbar{position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--w-wide); margin:0 auto; padding:.35rem 1.25rem; display:flex; align-items:center; gap:.9rem}
+.topbar-logos{display:flex; align-items:center; gap:.5rem; flex:none}
+.topbar-logos img{display:block; height:38px; width:auto}
+.topbar-title{font:600 .95rem var(--f-head); color:#1F2A33; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.topbar-pdf{flex:none; font:600 .85rem var(--f-head); background:var(--acc); color:#fff; text-decoration:none; padding:.4rem .8rem; border-radius:6px}
+@media (max-width:600px){.topbar-title{display:none} .topbar-logos img{height:30px}}
+html{scroll-padding-top:64px}
+.placar{top:52px !important}
+.rodape-inst .logo-projetos{width:min(100%,15rem)} .rodape-inst .logo-ufpel{width:4rem}
+.toc h2{font-size:1.3rem}
+</style>
+</head>
+<body id="topo">
+<div class="topbar">
+  <div class="topbar-in">
+    <a href="#topo" class="topbar-logos" aria-label="Voltar ao início">
+      <img src="img/logo-projetos.png" alt="SAFC, Amor-à-Pele e PET-Saúde G10" class="tb-proj">
+      <img src="img/logo-ufpel.png" alt="Universidade Federal de Pelotas" class="tb-ufpel">
+    </a>
+    <span class="topbar-title">Radar de Feridas Crônicas 2026</span>
+    <a class="topbar-pdf" href="https://github.com/PETG10UFPEL/petg10/blob/main/html/info/varios/info2026.pdf">Relatório (PDF)</a>
+  </div>
+</div>
+
+<header class="capa">
+  <div class="wide">
+    <p class="meta">Enfermagem e saúde · G10 PET-Saúde, telemonitoramento de feridas crônicas · infográfico didático</p>
+    <h1>O que mudou no cuidado de feridas crônicas em 2026</h1>
+    <p class="sub">Grandes ensaios de 2026 tiraram força de condutas comuns e mostraram saídas baratas para o SUS. Para entender por quê, é preciso saber ler um resultado de pesquisa.</p>
+    <p class="pdf-link"><a href="https://github.com/PETG10UFPEL/petg10/blob/main/html/info/varios/info2026.pdf">Relatório completo do Radar de Feridas Crônicas 2026 (PDF)</a></p>
+    <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 16:9: a lower leg wrapped in a compression bandage on the left, a smartphone photographing a small foot wound on the right, and between them a simple balance scale with a small stack of research papers on one side; soft flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE, #1F2A33; no text, no letters, no watermark, no logos; anatomically accurate, non-graphic wound.">
+      <img src="img/01-capa.png" alt="Ilustração de uma perna com bandagem de compressão, um celular fotografando uma ferida no pé e uma balança com artigos científicos" onerror="figFallback(this)">
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="objetivos" id="objetivos">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sumário">
+      <h2>Neste infográfico</h2>
+      <ol>
+        <li><a href="#origem">Origem</a></li>
+        <li><a href="#conceitos">Conceitos</a></li>
+        <li><a href="#funcionamento">Como ler um resultado</a></li>
+        <li><a href="#numeros">Números</a></li>
+        <li><a href="#exemplos">Exemplos práticos</a></li>
+        <li><a href="#casos">Casos de referência</a></li>
+        <li><a href="#mitos">Mitos e fatos</a></li>
+        <li><a href="#sintese">Síntese</a></li>
+        <li><a href="#quiz">Questões de fixação</a></li>
+        <li><a href="#socraticas">Para pensar</a></li>
+        <li><a href="#referencias">Referências</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section id="origem">
+  <div class="wide">
+    <h2>De onde veio: o ensaio randomizado</h2>
+    <div class="origem-box">
+      <div>
+        <div class="origem-ano">1948</div>
+        <div class="origem-local">Reino Unido · Medical Research Council</div>
+        <figure class="fig" data-tipo="fotografica" data-desc="Retrato de Sir Austin Bradford Hill, estatístico do ensaio da estreptomicina. Onde buscar: James Lind Library (página Medical Research Council 1948, seção Portrait), Wellcome Collection, Wikimedia Commons ('Austin Bradford Hill'). Licença desejada: domínio público ou CC BY; citar autor e licença. Alternativa: fac-símile da primeira página do artigo de 1948 no BMJ.">
+          <img src="img/02-origem-bradford-hill.jpg" alt="Retrato em preto e branco de Austin Bradford Hill" onerror="figFallback(this)">
+        </figure>
+      </div>
+      <div>
+        <dl>
+          <dt>Quem</dt><dd>O Medical Research Council britânico, com o estatístico Austin Bradford Hill na equipe que conduziu o estudo <cite class="ref" data-ref="mrc1948">[1]</cite>.</dd>
+          <dt>Problema</dt><dd>Saber se a estreptomicina, um antibiótico novo, de fato tratava a tuberculose pulmonar.</dd>
+          <dt>Antes</dt><dd>Quem decidia qual paciente recebia o tratamento podia escolher, sem querer, os casos com melhor prognóstico, e o grupo de comparação deixava de ser justo.</dd>
+          <dt>Marco</dt><dd>O tratamento foi definido por uma lista baseada em números aleatórios, mantida em segredo de quem incluía os pacientes. O relatório é considerado um marco na história dos ensaios clínicos <cite class="ref" data-ref="chalmers2012">[2]</cite>.</dd>
+          <dt>Por que importa</dt><dd>Todos os ensaios deste infográfico, de 2026, usam a mesma lógica: sortear quem recebe cada cuidado para que a comparação seja justa.</dd>
+        </dl>
+      </div>
+    </div>
+    <ol class="timeline" aria-label="Linha do tempo da medicina baseada em evidências até as feridas crônicas">
+      <li><span class="ano">1948</span><span>Relatório do ensaio da estreptomicina, com alocação aleatória oculta <cite class="ref" data-ref="mrc1948">[1]</cite>.</span></li>
+      <li><span class="ano">1972</span><span>Archie Cochrane publica <em>Effectiveness and efficiency</em> e cobra que a saúde use tratamentos comprovados <cite class="ref" data-ref="cochrane1972">[3]</cite>.</span></li>
+      <li><span class="ano">1993</span><span>Nasce em Oxford a Colaboração Cochrane, para produzir revisões sistemáticas de ensaios randomizados <cite class="ref" data-ref="cochrane2026">[4]</cite>.</span></li>
+      <li><span class="ano">1996</span><span>Sackett e colegas definem a medicina baseada em evidências: a melhor evidência integrada à experiência clínica e às escolhas do paciente <cite class="ref" data-ref="sackett1996">[5]</cite>.</span></li>
+      <li><span class="ano">2023</span><span>Equipe brasileira publica revisão Cochrane sobre ácido hialurônico em feridas crônicas <cite class="ref" data-ref="roehrs2023">[6]</cite>.</span></li>
+      <li><span class="ano">2026</span><span>Atualização Cochrane sobre reposicionamento <cite class="ref" data-ref="latimer2026">[7]</cite> e grandes ensaios pragmáticos questionam condutas comuns <cite class="ref" data-ref="arundel2026a">[8]</cite>.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="conceitos">
+  <div class="wide">
+    <h2>Conceitos-chave</h2>
+    <p class="intro">Seis ideias bastam para ler quase todo resultado citado no radar de 2026.</p>
+    <div class="conceitos">
+      <article class="conceito">
+        <h3>Ensaio clínico randomizado</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: a group of diverse adult patients walking toward a fork where a large die decides the path, leading to two equal groups, one receiving a compression bandage and the other a standard dressing; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no watermark.">
+          <img src="img/03-conceito-randomizacao.png" alt="Pacientes divididos em dois grupos por sorteio, representado por um dado" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">Estudo em que o sorteio decide qual participante recebe cada intervenção, com a lista escondida de quem inclui os pacientes <cite class="ref" data-ref="chalmers2012">[2]</cite>.</p>
+        <p>O sorteio deixa os grupos parecidos em tudo, menos no tratamento. Assim, a diferença no resultado pode ser atribuída ao tratamento.</p>
+        <p class="analogia"><strong>Pense assim:</strong> é como montar dois times por sorteio, e não deixar o capitão escolher os melhores jogadores.</p>
+        <p class="confunda"><strong>Não confunda com</strong> estudo observacional: nele, quem decide o tratamento é a rotina do serviço, não o sorteio.</p>
+      </article>
+      <article class="conceito">
+        <h3>Revisão sistemática Cochrane</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: many small stacked research papers flowing into a funnel and coming out as a single clear summary card with a simple balance icon; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no watermark.">
+          <img src="img/04-conceito-revisao.png" alt="Vários artigos entrando em um funil e saindo como um resumo único" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">Síntese de todos os ensaios randomizados sobre uma pergunta, buscados e avaliados por método explícito; é a missão da Cochrane desde 1993 <cite class="ref" data-ref="cochrane2026">[4]</cite>.</p>
+        <p>Em vez de confiar em um estudo, a revisão junta todos e diz quão certa é a conclusão, de "muito baixa" a "alta".</p>
+        <p class="analogia"><strong>Pense assim:</strong> é ouvir todas as testemunhas antes do veredito, e não só a mais convincente.</p>
+        <p class="confunda"><strong>Não confunda com</strong> revisão narrativa: nela, o autor escolhe o que citar, sem método reproduzível.</p>
+      </article>
+      <article class="conceito">
+        <h3>Risco relativo (RR) e odds ratio (OR)</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean flat infographic illustration, 4:3: two rows of 20 simple person icons each; in the top row 5 icons highlighted in terracotta, in the bottom row 10 highlighted; a thin line divides the rows; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no numbers, no letters.">
+          <img src="img/05-conceito-risco.png" alt="Duas fileiras de bonecos, com metade dos eventos na fileira de cima em relação à de baixo" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">O RR divide o risco de um evento no grupo intervenção pelo risco no grupo comparação; o OR faz o mesmo com as chances (eventos divididos por não eventos). Valor 1 significa nenhuma diferença <cite class="ref" data-ref="higgins2024">[9]</cite>.</p>
+        <p>RR 0,28 quer dizer que o evento ocorreu em 28% da frequência do outro grupo. RR 1,34 quer dizer 34% a mais.</p>
+        <p class="analogia"><strong>Pense assim:</strong> se 1 em cada 4 colegas falta com chuva e 1 em cada 8 falta com sol, o RR da chuva é 2.</p>
+        <p class="confunda"><strong>Não confunda com</strong> diferença absoluta: RR 0,5 pode ser de 2% para 1%, ou de 40% para 20%.</p>
+      </article>
+      <article class="conceito">
+        <h3>Hazard ratio (HR)</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: two runners on parallel tracks heading toward a finish line drawn as a healed skin patch, one runner slightly ahead; minimal, flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no watermark.">
+          <img src="img/06-conceito-hazard.png" alt="Dois corredores em pistas paralelas em direção a uma linha de chegada que representa a pele cicatrizada" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">Compara a chance de o evento acontecer a cada momento entre os grupos, ao longo do tempo; acima de 1, o evento fica mais provável com a intervenção, abaixo de 1, menos provável <cite class="ref" data-ref="higgins2024">[9]</cite>.</p>
+        <p>Atenção ao evento: no VenUS 6 o evento era a cicatrização. HR 0,78 significa cicatrizar mais devagar, ou seja, pior <cite class="ref" data-ref="arundel2026a">[8]</cite>.</p>
+        <p class="analogia"><strong>Pense assim:</strong> não importa só quem cruza a linha de chegada, mas em que ritmo cada time vai chegando.</p>
+        <p class="confunda"><strong>Não confunda com</strong> RR: o RR olha um único momento; o HR acompanha o tempo até o evento.</p>
+      </article>
+      <article class="conceito">
+        <h3>Intervalo de confiança (IC 95%)</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: a horizontal ruler with a central vertical line, a dot with a short whisker on one side of the line and a dot with a very long whisker crossing the line; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no numbers, no letters.">
+          <img src="img/07-conceito-ic.png" alt="Régua com uma linha central, um ponto com barra curta e outro com barra longa que cruza a linha" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">Faixa de valores compatíveis com o resultado; toda estimativa de efeito deve vir acompanhada de uma medida de incerteza como essa <cite class="ref" data-ref="higgins2024">[9]</cite>.</p>
+        <p>No EEPOC, o RR foi 1,34 com IC de 0,47 a 3,83. A faixa vai de "reduz pela metade" a "quase quadruplica": o estudo não mostrou benefício <cite class="ref" data-ref="walker2026">[10]</cite>.</p>
+        <p class="analogia"><strong>Pense assim:</strong> é a margem de erro de uma pesquisa eleitoral. Se as faixas de dois candidatos se cruzam, ninguém está à frente de verdade.</p>
+        <p class="confunda"><strong>Não confunda com</strong> o valor de p: ele diz se houve diferença, mas o IC mostra também o tamanho possível dela.</p>
+      </article>
+      <article class="conceito">
+        <h3>Ensaio negativo e não inferioridade</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: two different wound dressings, one simple and inexpensive and one complex with tubes and a small device, placed on two pans of a perfectly level balance scale; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no watermark.">
+          <img src="img/08-conceito-negativo.png" alt="Balança equilibrada com um curativo simples de um lado e um dispositivo complexo do outro" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p class="definicao">Ensaio negativo é o que não mostra benefício da intervenção testada. Ensaio de não inferioridade testa se uma opção, em geral mais barata, não é pior que a padrão além de uma margem definida antes; o VenUS 6 usou margem de 1,33 <cite class="ref" data-ref="arundel2026a">[8]</cite>.</p>
+        <p>Um ensaio negativo grande evita gastos e procedimentos sem benefício, como a TPN em feridas cirúrgicas abertas <cite class="ref" data-ref="arundel2026b">[11]</cite>.</p>
+        <p class="analogia"><strong>Pense assim:</strong> descobrir que o remédio caro não é melhor que o barato também é uma descoberta.</p>
+        <p class="confunda"><strong>Não confunda com</strong> estudo fracassado: fracassado é o estudo mal feito, não o que dá resultado diferente do esperado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="funcionamento">
+  <div class="wrap">
+    <h2>Como ler um resultado em cinco passos</h2>
+    <ol class="etapas">
+      <li><div><h3>Qual é o evento?</h3><p>Cicatrizar é bom; lesão por pressão é ruim. O mesmo número muda de sentido conforme o evento.</p></div></li>
+      <li><div><h3>Qual é a medida e de que lado do 1 ela está?</h3><p>RR, OR e HR igual a 1 significam nenhuma diferença <cite class="ref" data-ref="higgins2024">[9]</cite>.</p></div></li>
+      <li><div><h3>O intervalo de confiança cruza o 1?</h3><p>Se cruza, o estudo não descarta "nenhum efeito". Quanto mais larga a faixa, menos preciso o estudo.</p></div></li>
+      <li><div><h3>Quem, quantos e como?</h3><p>Tamanho da amostra, cegamento, número de centros e quem financiou. Um ensaio aberto com 115 pacientes e efeito enorme pede replicação <cite class="ref" data-ref="frangez2026">[12]</cite>.</p></div></li>
+      <li><div><h3>Serve para o meu paciente e o meu serviço?</h3><p>Um ensaio em UTI pode não valer para o domicílio; um curativo eficaz pode ser inviável no orçamento do SUS.</p></div></li>
+    </ol>
+  </div>
+  <div class="wide">
+    <h3>Seis resultados de 2026 na mesma régua</h3>
+    <div class="grafico">
+      <svg viewBox="0 0 760 390" role="img" aria-label="Gráfico de efeitos com intervalos de confiança de seis estudos de 2026 em escala logarítmica">
+        <text x="20" y="26" class="svg-ink" font-size="15" font-weight="700">Ponto = efeito estimado; barra = IC 95%; linha tracejada = 1 (sem diferença)</text>
+        <g class="svg-line" stroke-width="1">
+          <line x1="250" y1="44" x2="250" y2="320"/><line x1="337.5" y1="44" x2="337.5" y2="320"/><line x1="403.8" y1="44" x2="403.8" y2="320"/>
+          <line x1="536.2" y1="44" x2="536.2" y2="320"/><line x1="602.5" y1="44" x2="602.5" y2="320"/><line x1="690" y1="44" x2="690" y2="320"/>
+        </g>
+        <line x1="470" y1="44" x2="470" y2="320" class="svg-axis" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- VenUS 6 -->
+        <text x="20" y="72" class="svg-ink" font-size="13" font-weight="700">VenUS 6 · HR 0,78 (0,61–1,00)</text>
+        <text x="20" y="88" class="svg-muted" font-size="11.5">envoltório × padrão; evento: cicatrizar</text>
+        <line x1="422.8" y1="78" x2="470" y2="78" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="446.3" cy="78" r="6" class="svg-acc"/>
+        <!-- SWHSI-2 -->
+        <text x="20" y="116" class="svg-ink" font-size="13" font-weight="700">SWHSI-2 · HR 1,08 (0,88–1,32)</text>
+        <text x="20" y="132" class="svg-muted" font-size="11.5">TPN × habitual; evento: cicatrizar</text>
+        <line x1="457.8" y1="122" x2="496.5" y2="122" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="477.4" cy="122" r="6" class="svg-acc"/>
+        <!-- EEPOC -->
+        <text x="20" y="160" class="svg-ink" font-size="13" font-weight="700">EEPOC · RR 1,34 (0,47–3,83)</text>
+        <text x="20" y="176" class="svg-muted" font-size="11.5">espuma × rotina; evento: lesão</text>
+        <line x1="397.9" y1="166" x2="598.3" y2="166" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="498" cy="166" r="6" class="svg-acc"/>
+        <!-- Lagrand -->
+        <text x="20" y="204" class="svg-ink" font-size="13" font-weight="700">Lagrand · RR 1,13 (0,80–1,60)</text>
+        <text x="20" y="220" class="svg-muted" font-size="11.5">biópsia óssea × leito; evento: sem remissão</text>
+        <line x1="448.7" y1="210" x2="514.9" y2="210" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="481.7" cy="210" r="6" class="svg-acc"/>
+        <!-- Inforatio -->
+        <text x="20" y="248" class="svg-ink" font-size="13" font-weight="700">Inforatio · OR 3,01 (1,20–7,58)</text>
+        <text x="20" y="264" class="svg-muted" font-size="11.5">inforatio × padrão; evento: fechar</text>
+        <line x1="487.4" y1="254" x2="663.5" y2="254" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="575.3" cy="254" r="6" class="svg-acc"/>
+        <!-- Sensores -->
+        <text x="20" y="292" class="svg-ink" font-size="13" font-weight="700">Sensores · RR 0,28 (0,10–0,75)</text>
+        <text x="20" y="308" class="svg-muted" font-size="11.5">lembrete × padrão; evento: lesão</text>
+        <line x1="250" y1="298" x2="442.5" y2="298" class="svg-stroke-acc" stroke-width="2.5"/><circle cx="348.4" cy="298" r="6" class="svg-acc"/>
+        <!-- eixo -->
+        <line x1="250" y1="320" x2="690" y2="320" class="svg-axis" stroke-width="1"/>
+        <g class="svg-muted" font-size="11.5" text-anchor="middle">
+          <text x="250" y="338">0,1</text><text x="337.5" y="338">0,25</text><text x="403.8" y="338">0,5</text>
+          <text x="470" y="338">1</text><text x="536.2" y="338">2</text><text x="602.5" y="338">4</text><text x="690" y="338">10</text>
+        </g>
+        <text x="460" y="362" class="svg-muted" font-size="11.5" text-anchor="end">← evento menos frequente com a intervenção</text>
+        <text x="480" y="362" class="svg-muted" font-size="11.5">evento mais frequente com a intervenção →</text>
+        <text x="20" y="382" class="svg-muted" font-size="11.5">Escala logarítmica. Leia sempre junto com o evento: menos cicatrização é ruim; menos lesão é bom.</text>
+      </svg>
+    </div>
+    <p style="font-size:.9rem;color:var(--muted);margin-top:.6rem">Fontes: <cite class="ref" data-ref="arundel2026a">[8]</cite>, <cite class="ref" data-ref="arundel2026b">[11]</cite>, <cite class="ref" data-ref="walker2026">[10]</cite>, <cite class="ref" data-ref="lagrand2026">[13]</cite>, <cite class="ref" data-ref="moeini2026">[14]</cite>, <cite class="ref" data-ref="latimer2026">[7]</cite>.</p>
+  </div>
+</section>
+
+<section id="numeros">
+  <div class="wide">
+    <h2>Números que importam</h2>
+    <div class="numeros">
+      <div class="numero"><b>31.190</b><span>amputações de membros inferiores no SUS em 2022, segundo levantamento da Sociedade Brasileira de Angiologia e de Cirurgia Vascular <cite class="ref" data-ref="laboissiere2023">[15]</cite>.</span></div>
+      <div class="numero"><b>637</b><span>pacientes com úlcera venosa no VenUS 6, em 33 centros do Reino Unido <cite class="ref" data-ref="arundel2026a">[8]</cite>.</span></div>
+      <div class="numero"><b>187 × 195</b><span>dias medianos até cicatrizar com e sem TPN no SWHSI-2, com 686 pacientes <cite class="ref" data-ref="arundel2026b">[11]</cite>.</span></div>
+      <div class="numero"><b>33% → 72%</b><span>de compressão conforme as diretrizes com cuidado estruturado na atenção primária <cite class="ref" data-ref="fleischhauer2026">[16]</cite>.</span></div>
+      <div class="numero"><b>13,2 → 5,5</b><span>consultas por paciente com telemedicina apoiada por IA, com cicatrização semelhante <cite class="ref" data-ref="chang2026">[17]</cite>.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="exemplos">
+  <div class="wrap">
+    <h2>Exemplos práticos</h2>
+    <div class="exemplos">
+      <article class="exemplo">
+        <h3>No telemonitoramento do G10</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: an older adult at home holding a smartphone to photograph a bandaged lower leg, while a nursing student on a laptop in a clinic reviews a queue of wound photo thumbnails, one highlighted as priority; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no logos, no watermark.">
+          <img src="img/09-exemplo-telemonitoramento.png" alt="Pessoa idosa fotografa a perna em casa enquanto uma estudante de enfermagem revisa fotos priorizadas no computador" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p>Pacientes enviam fotos pelo celular. Uma IA de triagem concordou com clínicos em 87% das imagens em cirurgia cardíaca, mas mais da metade dos participantes precisou de ajuda para fotografar <cite class="ref" data-ref="rochon2026">[18]</cite>. Lição: antes da IA, vale investir em orientar o paciente a fotografar.</p>
+      </article>
+      <article class="exemplo">
+        <h3>Na consulta de enfermagem para úlcera venosa</h3>
+        <figure class="fig" data-tipo="fotografica" data-desc="Fotografia de uma perna com bandagem de compressão em atendimento de enfermagem, sem mostrar o rosto do paciente. Onde buscar: Wikimedia Commons ('compression bandage leg', 'Unna boot'), Unsplash, Pexels, banco de imagens do Ministério da Saúde. Licença desejada: CC BY, CC BY-SA ou domínio público. Alternativa: foto própria do serviço, com consentimento escrito.">
+          <img src="img/10-exemplo-compressao.jpg" alt="Profissional aplicando bandagem de compressão em uma perna" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <p>Ao escolher a compressão, prefira a compressão forte padrão ou a bandagem de duas camadas aos envoltórios, que cicatrizaram mais devagar no VenUS 6 <cite class="ref" data-ref="arundel2026a">[8]</cite>. No Brasil, a bandagem de alta compressão de camada única foi custo-efetiva frente à bota de Unna <cite class="ref" data-ref="fuhrmann2025">[19]</cite>.</p>
+      </article>
+      <article class="exemplo">
+        <h3>Na enfermaria e no ambulatório do pé diabético</h3>
+        <p>Espuma de silicone sacral de rotina não reduziu lesões em pacientes clínico-cirúrgicos e custou mais <cite class="ref" data-ref="walker2026">[10]</cite>. Na osteomielite do pé diabético tratada sem cirurgia, o antibiótico guiado pela biópsia do leito da úlcera teve resultado semelhante ao guiado pela biópsia óssea <cite class="ref" data-ref="lagrand2026">[13]</cite>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="casos">
+  <div class="wide">
+    <h2>Casos de referência</h2>
+    <div class="casos">
+      <article class="caso" data-escopo="nacional">
+        <p class="escopo">Brasil, Porto Alegre (RS), 2025</p>
+        <h3>Ensaio VENOS: bandagem de alta compressão × bota de Unna</h3>
+        <figure class="fig" data-tipo="fotografica" data-desc="Fotografia de uma bota de Unna ou de uma bandagem de compressão de camada única aplicada na perna, em unidade básica de saúde. Onde buscar: Wikimedia Commons ('Unna boot'), Agência Brasil (CC BY), acervo do serviço com autorização. Licença: CC BY ou domínio público; citar autor.">
+          <img src="img/11-caso-venos.jpg" alt="Perna com bota de Unna aplicada em unidade de saúde" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <dl>
+          <dt>Contexto</dt><dd>Úlceras venosas tratadas por enfermeiras em 22 serviços de atenção primária.</dd>
+          <dt>O que foi feito</dt><dd>61 pacientes, com 110 úlceras, foram sorteados para bandagem de alta compressão de camada única ou bota de Unna, por até 26 semanas.</dd>
+          <dt>Resultado</dt><dd>Redução média da área de 64,8% com a bandagem contra 27,6% com a bota de Unna, a um custo semelhante por úlcera; a bandagem foi custo-efetiva <cite class="ref" data-ref="fuhrmann2025">[19]</cite>.</dd>
+          <dt>Lição</dt><dd>Pesquisa feita no SUS, com custos do SUS, responde perguntas que ensaios estrangeiros não respondem.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="nacional">
+        <p class="escopo">Brasil, Fortaleza (CE), 2023</p>
+        <h3>Aplicativo para autocuidado com os pés</h3>
+        <figure class="fig" data-tipo="gerativa" data-desc="Clean educational vector illustration, 4:3: an adult with diabetes sitting on a bed checking the sole of their foot with a small mirror while a smartphone beside them shows a simple checklist made of icons; flat background #FAF6F2; palette #1E5A6B, #B5603A, #F4E7DE; no text, no letters, no logos, no watermark.">
+          <img src="img/12-caso-aplicativo.png" alt="Pessoa com diabetes examina a planta do pé com um espelho ao lado de um celular com lista de verificação" loading="lazy" onerror="figFallback(this)">
+        </figure>
+        <dl>
+          <dt>Contexto</dt><dd>Pessoas com diabetes tipo 2 e risco de úlcera no pé, em serviço de atenção secundária.</dd>
+          <dt>O que foi feito</dt><dd>Ensaio com 42 pacientes: consulta de enfermagem com aplicativo × consulta de enfermagem sozinha.</dd>
+          <dt>Resultado</dt><dd>O grupo do aplicativo avaliou os pés com mais frequência e aderiu mais ao autocuidado (p = 0,046) <cite class="ref" data-ref="marques2023">[20]</cite>.</dd>
+          <dt>Lição</dt><dd>Tecnologia simples, somada à consulta de enfermagem, muda comportamento; o efeito sobre novas úlceras ainda precisa ser medido.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="nacional">
+        <p class="escopo">Brasil, Rio de Janeiro e Curitiba, 2023</p>
+        <h3>Revisão Cochrane brasileira sobre ácido hialurônico</h3>
+        <dl>
+          <dt>Contexto</dt><dd>Curativos com ácido hialurônico são usados em feridas crônicas sem consenso sobre o benefício.</dd>
+          <dt>O que foi feito</dt><dd>Equipe de enfermagem e fisiologia de universidades brasileiras reuniu os ensaios randomizados sobre o tema.</dd>
+          <dt>Resultado</dt><dd>Evidência insuficiente para lesão por pressão e pé diabético; frente a veículo neutro, o ácido hialurônico provavelmente melhora a cicatrização completa <cite class="ref" data-ref="roehrs2023">[6]</cite>.</dd>
+          <dt>Lição</dt><dd>A enfermagem brasileira produz evidência de padrão Cochrane, e o G10 pode fazer o mesmo.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="internacional">
+        <p class="escopo">Reino Unido, 2026</p>
+        <h3>VenUS 6: três formas de compressão</h3>
+        <dl>
+          <dt>Contexto</dt><dd>Envoltórios de compressão ganharam espaço sem comparação direta com a compressão padrão.</dd>
+          <dt>O que foi feito</dt><dd>637 adultos com úlcera venosa sorteados entre envoltórios, bandagem de duas camadas e compressão padrão.</dd>
+          <dt>Resultado</dt><dd>Envoltórios cicatrizaram mais devagar que a compressão padrão (HR 0,78; p = 0,046) <cite class="ref" data-ref="arundel2026a">[8]</cite>.</dd>
+          <dt>Lição</dt><dd>Praticidade não substitui evidência de cicatrização.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="internacional">
+        <p class="escopo">Reino Unido, 2026</p>
+        <h3>SWHSI-2: TPN em feridas cirúrgicas abertas</h3>
+        <dl>
+          <dt>Contexto</dt><dd>A terapia por pressão negativa é cara e cada vez mais usada em feridas que cicatrizam por segunda intenção.</dd>
+          <dt>O que foi feito</dt><dd>686 pacientes de 28 hospitais, 80% com diabetes e a maioria com ferida no pé após cirurgia vascular.</dd>
+          <dt>Resultado</dt><dd>Sem redução do tempo até cicatrizar (HR 1,08) e custo maior <cite class="ref" data-ref="arundel2026b">[11]</cite>.</dd>
+          <dt>Lição</dt><dd>Tecnologia mais cara não é sinônimo de cuidado melhor.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="internacional">
+        <p class="escopo">Austrália, 2026</p>
+        <h3>EEPOC: espuma sacral preventiva</h3>
+        <dl>
+          <dt>Contexto</dt><dd>Uma revisão Cochrane de 2024 sugeria benefício da espuma de silicone, com certeza baixa <cite class="ref" data-ref="patton2024">[21]</cite>.</dd>
+          <dt>O que foi feito</dt><dd>958 pacientes clínico-cirúrgicos em risco, com avaliação cega por fotografia.</dd>
+          <dt>Resultado</dt><dd>Lesão sacral em 1,67% com espuma e 1,25% sem; RR 1,34, sem significância, e custo maior <cite class="ref" data-ref="walker2026">[10]</cite>.</dd>
+          <dt>Lição</dt><dd>Um ensaio grande e pragmático pode contrariar uma revisão feita com estudos pequenos.</dd>
+        </dl>
+      </article>
+      <article class="caso" data-escopo="internacional">
+        <p class="escopo">Reino Unido, 2026</p>
+        <h3>Triagem de fotos por IA após cirurgia cardíaca</h3>
+        <dl>
+          <dt>Contexto</dt><dd>A maioria das infecções de ferida cirúrgica aparece depois da alta.</dd>
+          <dt>O que foi feito</dt><dd>120 pacientes sorteados para monitoramento por fotos com IA ou cuidado habitual.</dd>
+          <dt>Resultado</dt><dd>A IA concordou com os clínicos em 87% das imagens; mais da metade dos pacientes precisou de ajuda para enviar as fotos <cite class="ref" data-ref="rochon2026">[18]</cite>.</dd>
+          <dt>Lição</dt><dd>A IA organiza a fila de revisão; quem decide continua sendo o profissional.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="mitos">
+  <div class="wrap">
+    <h2>Mitos e fatos</h2>
+    <div class="mito">
+      <div class="m"><h4>Mito</h4><p>Curativo ou dispositivo mais caro cicatriza melhor.</p></div>
+      <div class="f"><h4>Fato</h4><p>A TPN não encurtou a cicatrização de feridas cirúrgicas abertas e custou mais <cite class="ref" data-ref="arundel2026b">[11]</cite>.</p></div>
+    </div>
+    <div class="mito">
+      <div class="m"><h4>Mito</h4><p>Ensaio negativo é estudo que deu errado.</p></div>
+      <div class="f"><h4>Fato</h4><p>O EEPOC, negativo, evita gasto com espuma de rotina em pacientes de menor risco <cite class="ref" data-ref="walker2026">[10]</cite>.</p></div>
+    </div>
+    <div class="mito">
+      <div class="m"><h4>Mito</h4><p>Quanto maior o efeito, mais convincente o estudo.</p></div>
+      <div class="f"><h4>Fato</h4><p>Um ensaio aberto relatou 64,5% contra 7,7% de cicatrização em 4 semanas; efeito tão grande, sem cegamento, pede replicação <cite class="ref" data-ref="frangez2026">[12]</cite>.</p></div>
+    </div>
+    <div class="mito">
+      <div class="m"><h4>Mito</h4><p>A inteligência artificial vai substituir a avaliação da ferida.</p></div>
+      <div class="f"><h4>Fato</h4><p>Nos estudos de 2026, a IA priorizou fotos ou mediu feridas para apoiar o profissional, que revisou todas as imagens <cite class="ref" data-ref="rochon2026">[18]</cite>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sintese">
+  <div class="wide">
+    <h2>Síntese</h2>
+    <div class="sintese-mapa">
+      <svg viewBox="0 0 760 230" role="img" aria-label="Mapa-resumo: do ensaio randomizado de 1948 à aplicação no telemonitoramento">
+        <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        <g fill="none" stroke="var(--acc)" stroke-width="1.5">
+          <rect x="10" y="40" width="160" height="150" rx="10"/><rect x="200" y="40" width="160" height="150" rx="10"/>
+          <rect x="390" y="40" width="160" height="150" rx="10"/><rect x="580" y="40" width="170" height="150" rx="10" stroke="var(--acc-2)" stroke-width="2.5"/>
+        </g>
+        <g stroke="var(--muted)" stroke-width="1.5" marker-end="url(#seta)">
+          <line x1="172" y1="115" x2="196" y2="115"/><line x1="362" y1="115" x2="386" y2="115"/><line x1="552" y1="115" x2="576" y2="115"/>
+        </g>
+        <g font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">
+          <text x="90" y="68">Origem</text><text x="280" y="68">Conceitos</text><text x="470" y="68">Como ler</text><text x="665" y="68">Aplicação</text>
+        </g>
+        <g font-size="12" fill="var(--muted)" text-anchor="middle">
+          <text x="90" y="100">Ensaio de 1948</text><text x="90" y="120">Cochrane, 1993</text><text x="90" y="140">MBE, 1996</text>
+          <text x="280" y="100">Randomização</text><text x="280" y="120">RR, OR, HR</text><text x="280" y="140">IC 95%</text><text x="280" y="160">Não inferioridade</text>
+          <text x="470" y="100">Qual o evento?</text><text x="470" y="120">Cruza o 1?</text><text x="470" y="140">Quem e quantos?</text><text x="470" y="160">Serve aqui?</text>
+          <text x="665" y="100">4 condutas caíram</text><text x="665" y="120">4 ganharam força</text><text x="665" y="140">Telemonitoramento</text><text x="665" y="160">Casos do SUS</text>
+        </g>
+        <text x="10" y="220" font-size="12" fill="var(--muted)">Do sorteio de 1948 à decisão no SUS: a mesma pergunta, "funciona, para quem e a que custo?".</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Questões de fixação</h2>
+    <p class="intro">Escolha uma alternativa; a explicação aparece em seguida.</p>
+    <div class="placar" aria-live="polite" id="placar"></div>
+    <div id="quiz-box"></div>
+    <button class="btn" id="quiz-reset" type="button">Refazer o quiz</button>
+  </div>
+</section>
+<script type="application/json" id="quiz-data">
+[
+ {"nivel":"Lembrar","p":"Por que o relatório de 1948 do Medical Research Council sobre a estreptomicina é um marco na história dos ensaios clínicos?","alts":["Foi o primeiro estudo a usar placebo","A alocação seguia uma lista aleatória mantida em segredo de quem incluía os pacientes","Foi a primeira revisão sistemática publicada","Testou um tratamento para feridas crônicas"],"c":1,
+  "exp":"O relatório descreve uma lista de alocação baseada em números aleatórios e escondida de quem decidia incluir pacientes [2]. Placebo e revisões sistemáticas são outras histórias."},
+ {"nivel":"Compreender","p":"Um estudo relata RR = 1,0 para lesão por pressão entre dois colchões. O que isso significa?","alts":["O colchão novo eliminou as lesões","Houve 1% de lesões em cada grupo","Não houve diferença no risco de lesão entre os colchões","O colchão novo dobrou o risco"],"c":2,
+  "exp":"Em medidas de razão, o valor 1 indica nenhuma diferença entre os grupos [9]. RR não é porcentagem de eventos."},
+ {"nivel":"Compreender","p":"No VenUS 6, os envoltórios de compressão tiveram HR 0,78 para cicatrização em comparação com a compressão padrão. Como interpretar?","alts":["Os envoltórios reduziram as complicações em 22%","Os envoltórios cicatrizaram mais rápido","Com os envoltórios, a cicatrização ocorreu mais devagar","Não há como interpretar sem o valor de p"],"c":2,
+  "exp":"O evento era cicatrizar, que é desejável. HR abaixo de 1 significa que o evento ficou menos provável a cada momento, ou seja, cicatrização mais lenta [8]. O erro comum é ler todo HR menor que 1 como benefício."},
+ {"nivel":"Aplicar","p":"No EEPOC, a espuma sacral teve RR 1,34 para lesão por pressão, com IC 95% de 0,47 a 3,83. Qual conclusão é adequada?","alts":["A espuma aumentou o risco em 34%, com segurança","A espuma reduziu o risco, porque o IC começa abaixo de 1","O estudo não mostrou benefício da espuma, e o IC largo inclui tanto redução quanto aumento","O resultado é inválido porque o IC é largo"],"c":2,
+  "exp":"O IC cruza o 1 e vai de redução a aumento: não há benefício demonstrado [10]. Afirmar aumento de 34% ignora a incerteza; um IC largo não invalida o estudo."},
+ {"nivel":"Aplicar","p":"Um ambulatório sem acesso fácil a biópsia óssea atende um paciente com osteomielite do pé diabético em tratamento conservador. O que sugere o ensaio de Lagrand e colaboradores?","alts":["Não iniciar antibiótico sem biópsia óssea","A biópsia do leito da úlcera pode guiar o antibiótico, com remissão semelhante","Usar sempre antibiótico de amplo espectro sem cultura","Indicar amputação para obter material ósseo"],"c":1,
+  "exp":"A remissão em 12 meses foi de 31,4% com biópsia óssea e 39,4% com biópsia do leito, sem diferença significativa [13]. O estudo não defende dispensar a cultura."},
+ {"nivel":"Aplicar","p":"Uma gestora quer ampliar a compra de TPN para feridas cirúrgicas abertas no pé de pessoas com diabetes. O que mostra o SWHSI-2?","alts":["A TPN encurtou a cicatrização em cerca de 3 meses","A TPN reduziu as amputações à metade","O estudo foi pequeno demais para concluir algo","A TPN não reduziu o tempo até cicatrizar e teve custo maior"],"c":3,
+  "exp":"Com 686 pacientes, a mediana foi de 187 dias com TPN e 195 sem (HR 1,08), e a TPN foi improvável de ser custo-efetiva [11]."},
+ {"nivel":"Analisar","p":"Um ensaio aberto relatou 64,5% contra 7,7% de cicatrização de úlceras diabéticas em 4 semanas com CO₂ transcutâneo. Qual a atitude mais adequada?","alts":["Adotar a terapia imediatamente, pelo tamanho do efeito","Rejeitar o estudo por ter sido publicado em 2026","Tratar o achado com cautela: efeito muito grande, sem cegamento, pede replicação","Concluir que o grupo controle foi mal tratado"],"c":2,
+  "exp":"Efeitos muito grandes em ensaios abertos e menores tendem a encolher quando replicados; a conduta prudente é esperar confirmação [12]. Nada no resumo permite afirmar falha do grupo controle."},
+ {"nivel":"Analisar","p":"No ensaio brasileiro VENOS, em Porto Alegre, o que se observou com a bandagem de alta compressão de camada única em relação à bota de Unna?","alts":["Custo muito maior e resultado igual","Maior redução da área da úlcera, com custo semelhante, sendo custo-efetiva","Mais infecções","Resultado inferior em qualidade de vida"],"c":1,
+  "exp":"A redução média de área foi de 64,8% contra 27,6%, com custo por úlcera próximo, e a bandagem foi custo-efetiva na perspectiva do SUS [19]."},
+ {"nivel":"Avaliar","p":"A revisão Cochrane de 2026 encontrou RR 0,28 para lesão por pressão com sensores vestíveis e lembretes visuais. O que pede cautela antes de levar isso ao domicílio?","alts":["O resultado vem de um único ensaio, feito em UTI","O RR acima de 1 indica dano","A revisão não avaliou a certeza da evidência","O efeito foi pequeno demais"],"c":0,
+  "exp":"O achado vem de um ensaio com 1.226 pacientes de UTI, com certeza moderada [7]. Contexto diferente pede nova avaliação; RR 0,28 indica redução, não dano."},
+ {"nivel":"Avaliar","p":"No estudo de monitoramento por fotos após cirurgia cardíaca, qual foi o papel da inteligência artificial?","alts":["Diagnosticar infecção e prescrever antibiótico","Substituir as consultas presenciais","Medir a temperatura da ferida","Priorizar as fotos para revisão, com todos os envios revisados por clínicos"],"c":3,
+  "exp":"A IA atribuía uma prioridade para orientar a revisão; todas as submissões eram revisadas por clínicos treinados [18]."}
+]
+</script>
+
+<section id="socraticas">
+  <div class="wrap">
+    <h2>Para pensar</h2>
+    <p class="intro">Perguntas abertas, sem resposta única. Discuta com colegas na reunião do grupo.</p>
+    <article class="socratica">
+      <p class="tipo">Clarificação</p>
+      <p class="pergunta">O que queremos dizer quando afirmamos que um curativo "funciona"?</p>
+      <p>Os estudos de 2026 mediram coisas diferentes: tempo até cicatrizar, redução de área, fechamento completo, custo e qualidade de vida.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>Reduzir a área em 4 semanas é o mesmo que cicatrizar?</li><li>Para o paciente, qual desfecho importa mais: dor, tempo, custo ou voltar a andar?</li></ul>
+      </details>
+    </article>
+    <article class="socratica">
+      <p class="tipo">Pressupostos</p>
+      <p class="pergunta">Por que tendemos a acreditar que a opção mais tecnológica é a melhor?</p>
+      <p>TPN e espumas preventivas se espalharam antes de ensaios grandes mostrarem que não traziam o benefício esperado.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>Quem ganha quando uma tecnologia é adotada sem evidência?</li><li>O que perderia o serviço se adotasse a opção mais simples e ela fosse pior?</li></ul>
+      </details>
+    </article>
+    <article class="socratica">
+      <p class="tipo">Evidências</p>
+      <p class="pergunta">Em quem você confiaria mais: um ensaio de 958 pacientes sem benefício ou vários estudos pequenos com benefício?</p>
+      <p>O EEPOC contrariou uma revisão Cochrane de 2024 que, com estudos menores, sugeria benefício da espuma.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>Estudos pequenos com resultado positivo são publicados com mais facilidade do que os negativos?</li><li>A população do EEPOC é a mesma dos estudos anteriores?</li><li>O que a certeza baixa da revisão de 2024 já indicava?</li></ul>
+      </details>
+    </article>
+    <article class="socratica">
+      <p class="tipo">Perspectivas</p>
+      <p class="pergunta">Como a escolha da compressão muda se olharmos pelos olhos do paciente, da enfermeira e da gestão do SUS?</p>
+      <p>Envoltórios são práticos, a bota de Unna é tradicional e a bandagem de alta compressão foi custo-efetiva no Brasil.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>O que o paciente consegue usar todos os dias em casa?</li><li>Quanto tempo de enfermagem cada opção exige por semana?</li></ul>
+      </details>
+    </article>
+    <article class="socratica">
+      <p class="tipo">Implicações</p>
+      <p class="pergunta">Se o G10 adotasse triagem automática das fotos, o que mudaria no trabalho dos monitores e na segurança dos pacientes?</p>
+      <p>A IA errou em parte das imagens e muitos pacientes precisaram de ajuda para fotografar.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>O que acontece com a foto que a IA classifica como "não urgente" por engano?</li><li>Quem ajuda o paciente idoso que mora sozinho a enviar a foto?</li></ul>
+      </details>
+    </article>
+    <article class="socratica">
+      <p class="tipo">Sobre a pergunta</p>
+      <p class="pergunta">Por que costumamos perguntar "isso funciona?" em vez de "funciona para quem, onde e a que custo?"</p>
+      <p>Quase todos os ensaios de 2026 foram feitos fora do Brasil, em sistemas de saúde com outros recursos.</p>
+      <details><summary>Pistas para reflexão</summary>
+        <ul><li>Que perguntas sobre feridas só uma pesquisa feita no SUS pode responder?</li><li>Como o telemonitoramento do G10 poderia gerar esse tipo de evidência?</li></ul>
+      </details>
+    </article>
+  </div>
+</section>
+
+<section id="referencias">
+  <div class="wrap">
+    <h2>Referências</h2>
+    <p class="intro">Citações numeradas pela ordem de aparição no texto (ABNT NBR 10520, sistema numérico).</p>
+    <ol class="refs">
+<li id="mrc1948"><b>1.</b> MEDICAL RESEARCH COUNCIL. Streptomycin treatment of pulmonary tuberculosis: a Medical Research Council investigation. <strong>British Medical Journal</strong>, London, v. 2, n. 4582, p. 769-782, 1948. DOI: <a href="https://doi.org/10.1136/bmj.2.4582.769">10.1136/bmj.2.4582.769</a>.</li>
+<li id="chalmers2012"><b>2.</b> CHALMERS, Iain; DUKAN, Estela; PODOLSKY, Scott; DAVEY SMITH, George. The advent of fair treatment allocation schedules in clinical trials during the 19th and early 20th centuries. <strong>Journal of the Royal Society of Medicine</strong>, v. 105, n. 5, p. 221-227, 2012. DOI: <a href="https://doi.org/10.1258/jrsm.2012.12k029">10.1258/jrsm.2012.12k029</a>.</li>
+<li id="cochrane1972"><b>3.</b> COCHRANE, Archibald L. <strong>Effectiveness and efficiency</strong>: random reflections on health services. London: Nuffield Provincial Hospitals Trust, 1972.</li>
+<li id="cochrane2026"><b>4.</b> COCHRANE. <strong>Our story</strong>. London: Cochrane, 2026. Disponível em: <a href="https://cochrane.org/about-us/our-story">https://cochrane.org/about-us/our-story</a>. Acesso em: 19 dez. 2026.</li>
+<li id="sackett1996"><b>5.</b> SACKETT, David L.; ROSENBERG, William M. C.; GRAY, J. A. Muir <em>et al.</em> Evidence based medicine: what it is and what it isn't. <strong>BMJ</strong>, London, v. 312, n. 7023, p. 71-72, 1996. DOI: <a href="https://doi.org/10.1136/bmj.312.7023.71">10.1136/bmj.312.7023.71</a>.</li>
+<li id="roehrs2023"><b>6.</b> ROEHRS, Hellen; STOCCO, Janislei G. D.; POTT, Franciele <em>et al.</em> Dressings and topical agents containing hyaluronic acid for chronic wound healing. <strong>Cochrane Database of Systematic Reviews</strong>, n. 7, CD012215, 2023. DOI: <a href="https://doi.org/10.1002/14651858.CD012215.pub2">10.1002/14651858.CD012215.pub2</a>.</li>
+<li id="latimer2026"><b>7.</b> LATIMER, Sharon L.; CHABOYER, Wendy P.; PROBST, Sebastian <em>et al.</em> Repositioning for pressure injury prevention in adults. <strong>Cochrane Database of Systematic Reviews</strong>, n. 6, CD009958, 2026. DOI: <a href="https://doi.org/10.1002/14651858.CD009958.pub4">10.1002/14651858.CD009958.pub4</a>.</li>
+<li id="arundel2026a"><b>8.</b> ARUNDEL, Catherine; WELCH, Charlie; STRACHAN, Luke <em>et al.</em> Compression therapies for venous leg ulcers: the VENous Ulcer Study 6 (VenUS 6), an open, multicentre, randomised clinical trial. <strong>PLOS Medicine</strong>, v. 23, n. 7, e1005154, 2026. DOI: <a href="https://doi.org/10.1371/journal.pmed.1005154">10.1371/journal.pmed.1005154</a>.</li>
+<li id="higgins2024"><b>9.</b> HIGGINS, Julian P. T.; LI, Tianjing; DEEKS, Jonathan J. Chapter 6: choosing effect measures and computing estimates of effect. <em>In</em>: HIGGINS, Julian P. T. <em>et al.</em> (ed.). <strong>Cochrane Handbook for Systematic Reviews of Interventions</strong>: version 6.5. London: Cochrane, 2024. Disponível em: <a href="https://www.cochrane.org/handbook/current/chapter-06">https://www.cochrane.org/handbook/current/chapter-06</a>. Acesso em: 19 dez. 2026.</li>
+<li id="walker2026"><b>10.</b> WALKER, Rachel M.; CHABOYER, Wendy; THALIB, Lukman <em>et al.</em> Effectiveness of prophylactic foam dressings in the prevention of sacral pressure injuries in at-risk hospitalised patients (EEPOC): a randomised control trial. <strong>International Journal of Nursing Studies</strong>, v. 173, 105258, 2026. DOI: <a href="https://doi.org/10.1016/j.ijnurstu.2025.105258">10.1016/j.ijnurstu.2025.105258</a>.</li>
+<li id="arundel2026b"><b>11.</b> ARUNDEL, Catherine; MANDEFIELD, Laura; FAIRHURST, Caroline <em>et al.</em> Clinical and cost-effectiveness of negative pressure wound therapy versus usual care for surgical wounds healing by secondary intention: the SWHSI 2 pragmatic RCT. <strong>Health Technology Assessment</strong>, p. 1-50, 2026. DOI: <a href="https://doi.org/10.3310/GJIC1716">10.3310/GJIC1716</a>.</li>
+<li id="frangez2026"><b>12.</b> FRANGEŽ, Igor; POTKONJAK, Miloš; VELIU, Skender <em>et al.</em> Transcutaneous carbon dioxide therapy significantly accelerates diabetic foot ulcer healing: a multicentre randomised controlled trial. <strong>Biomedicines</strong>, v. 14, n. 2, 422, 2026. DOI: <a href="https://doi.org/10.3390/biomedicines14020422">10.3390/biomedicines14020422</a>.</li>
+<li id="lagrand2026"><b>13.</b> LAGRAND, Rimke S.; SABELIS, Louise W. E.; GRAMBERG, Meryl C. T. T. <em>et al.</em> Bone biopsy not superior to ulcer bed biopsy-guided antibacterial therapy on remission of diabetic foot osteomyelitis: a randomized controlled trial. <strong>Clinical Infectious Diseases</strong>, v. 82, n. 3, p. 436-442, 2026. DOI: <a href="https://doi.org/10.1093/cid/ciaf684">10.1093/cid/ciaf684</a>.</li>
+<li id="moeini2026"><b>14.</b> MOEINI, Sahar; GOTTLIEB, Hans; JØRGENSEN, Tue Smith <em>et al.</em> Inforatio technique and foot ulcer closure among patients with diabetes: a randomized clinical trial. <strong>JAMA Network Open</strong>, v. 9, n. 11, e2642733, 2026. DOI: <a href="https://doi.org/10.1001/jamanetworkopen.2026.42733">10.1001/jamanetworkopen.2026.42733</a>.</li>
+<li id="laboissiere2023"><b>15.</b> LABOISSIÈRE, Paula. Amputações de pés e pernas em decorrência do diabetes batem recorde. <strong>Agência Brasil</strong>, Brasília, 19 set. 2023. Disponível em: <a href="https://agenciabrasil.ebc.com.br/saude/noticia/2023-09/amputacoes-de-pes-e-pernas-em-decorrencia-do-diabetes-batem-recorde">https://agenciabrasil.ebc.com.br/saude/noticia/2023-09/amputacoes-de-pes-e-pernas-em-decorrencia-do-diabetes-batem-recorde</a>. Acesso em: 19 dez. 2026.</li>
+<li id="fleischhauer2026"><b>16.</b> FLEISCHHAUER, Thomas; SANDER, Nina; FEISST, Manuel <em>et al.</em> Treating venous leg ulcers in primary care: the cluster-randomized Ulcus Cruris Care trial. <strong>Deutsches Ärzteblatt International</strong>, 2026. DOI: <a href="https://doi.org/10.3238/arztebl.m2025.0207">10.3238/arztebl.m2025.0207</a>.</li>
+<li id="chang2026"><b>17.</b> CHANG, Dun-Hao; NGUYEN, Duc-Khanh; NGUYEN, Thi-Ngoc <em>et al.</em> Artificial intelligence-assisted clinical decision support system in telemedical wound care. <strong>Annals of Plastic Surgery</strong>, v. 96, n. 2, p. S61-S66, 2026. DOI: <a href="https://doi.org/10.1097/sap.0000000000004554">10.1097/sap.0000000000004554</a>.</li>
+<li id="rochon2026"><b>18.</b> ROCHON, M.; TANNER, J.; CARIAGA, K. <em>et al.</em> AI-enabled digital wound monitoring after cardiac surgery: a randomised controlled feasibility, safety, and acceptability trial. <strong>Journal of Hospital Infection</strong>, v. 174, p. 428-435, 2026. DOI: <a href="https://doi.org/10.1016/j.jhin.2026.04.020">10.1016/j.jhin.2026.04.020</a>.</li>
+<li id="fuhrmann2025"><b>19.</b> FUHRMANN, Ana Cláudia; CORDOVA, Fernanda Peixoto; MACHADO, Diani Oliveira <em>et al.</em> Cost-effectiveness of a single-layer high compression bandage versus Unna's boot for venous leg ulcer treatment: the VENOS trial. <strong>Journal of Wound Care</strong>, v. 34, n. 12, p. 982-990, 2025. DOI: <a href="https://doi.org/10.12968/jowc.2024.0015">10.12968/jowc.2024.0015</a>.</li>
+<li id="marques2023"><b>20.</b> MARQUES, Antonio Dean Barbosa; MOREIRA, Thereza Maria Magalhães; MOURÃO, Luana Feitosa <em>et al.</em> Mobile application for adhering to diabetic foot self-care: randomized controlled clinical trial. <strong>CIN: Computers, Informatics, Nursing</strong>, v. 41, n. 11, p. 877-883, 2023. DOI: <a href="https://doi.org/10.1097/CIN.0000000000001024">10.1097/CIN.0000000000001024</a>.</li>
+<li id="patton2024"><b>21.</b> PATTON, Declan; MOORE, Zena E. H.; BOLAND, Fiona <em>et al.</em> Dressings and topical agents for preventing pressure ulcers. <strong>Cochrane Database of Systematic Reviews</strong>, n. 12, CD009362, 2024. DOI: <a href="https://doi.org/10.1002/14651858.CD009362.pub4">10.1002/14651858.CD009362.pub4</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="creditos">
+  <div class="wrap">
+    <h2>Créditos das imagens</h2>
+    <ul>
+      <li>img/01-capa.png, 03 a 09 e 12 (.png): imagens geradas por IA a partir de prompts próprios (ver prompts-imagens.md).</li>
+      <li>img/02-origem-bradford-hill.jpg, 10-exemplo-compressao.jpg, 11-caso-venos.jpg: fotografias; registrar aqui o autor e a licença de cada uma.</li>
+      <li>Gráfico de efeitos e mapa-síntese: desenhados em SVG para este infográfico, com dados dos estudos citados.</li>
+      <li>Logos: SAFC (Prefeitura Municipal de Pelotas), Amor-à-Pele (FE-UFPel), PET-Saúde G10 e Universidade Federal de Pelotas.</li>
+    </ul>
+    <div class="rodape-inst">
+      <div class="logos">
+        <img src="img/logo-projetos.png" alt="Logos do SAFC, do Amor-à-Pele e do PET-Saúde" class="logo-projetos" loading="lazy">
+        <img src="img/logo-ufpel.png" alt="Logo da Universidade Federal de Pelotas" class="logo-ufpel" loading="lazy">
+      </div>
+      <p class="pdf-link"><a href="https://github.com/PETG10UFPEL/petg10/blob/main/html/info/varios/info2026.pdf">Relatório completo (PDF)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+function figFallback(img){
+  const fig = img.closest('figure'); if(!fig) return;
+  const tipo = fig.dataset.tipo === 'fotografica' ? 'Fotografia sugerida' : 'Imagem a gerar (prompt)';
+  const ph = document.createElement('div'); ph.className = 'fig-ph';
+  const t = document.createElement('span'); t.className='tag'; t.textContent = tipo;
+  const f = document.createElement('p'); f.innerHTML = '<strong>Arquivo:</strong> ';
+  f.append(img.getAttribute('src'));
+  const d = document.createElement('p'); d.textContent = fig.dataset.desc || img.alt;
+  ph.append(t,f,d); img.replaceWith(ph);
+}
+document.querySelectorAll('cite.ref[data-ref]').forEach(c=>{
+  if(c.querySelector('a')) return;
+  const a=document.createElement('a'); a.href='#'+c.dataset.ref;
+  while(c.firstChild) a.append(c.firstChild); c.append(a);
+});
+(function(){
+  let dados=[]; try{ dados=JSON.parse(document.getElementById('quiz-data').textContent); }catch(e){}
+  const box=document.getElementById('quiz-box'), placar=document.getElementById('placar');
+  let acertos=0, respondidas=0;
+  const L='ABCD';
+  function atualiza(){
+    placar.textContent = respondidas===dados.length
+      ? `Resultado: ${acertos} de ${dados.length} acertos.`
+      : `Respondidas: ${respondidas} de ${dados.length}. Acertos: ${acertos}`;
+  }
+  function monta(){
+    box.innerHTML=''; acertos=0; respondidas=0;
+    dados.forEach((q,i)=>{
+      const el=document.createElement('div'); el.className='q';
+      el.innerHTML=`<p class="q-head">Questão ${i+1}: ${q.nivel||''}</p>`;
+      const p=document.createElement('p'); p.className='enun'; p.textContent=q.p; el.append(p);
+      const alts=document.createElement('div'); alts.className='alts';
+      q.alts.forEach((t,j)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='alt';
+        b.textContent=`${L[j]}) ${t}`;
+        b.onclick=()=>{
+          alts.querySelectorAll('button').forEach(x=>x.disabled=true);
+          alts.children[q.c].classList.add('certa');
+          if(j!==q.c) b.classList.add('errada'); else acertos++;
+          respondidas++;
+          const ex=document.createElement('div'); ex.className='exp';
+          ex.textContent=(j===q.c?'Correto. ':`Resposta: ${L[q.c]}. `)+q.exp;
+          el.append(ex); atualiza();
+        };
+        alts.append(b);
+      });
+      el.append(alts); box.append(el);
+    });
+    atualiza();
+  }
+  document.getElementById('quiz-reset').onclick=monta;
+  monta();
+})();
+</script>
+</body>
+</html>
