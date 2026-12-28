@@ -36,7 +36,7 @@ a.r:hover,a.r:focus-visible{background:var(--hot);color:var(--page)}
 </style><div class="in">
 <h1>Feridas crônicas na prática</h1>
 <p class="intro">Os serviços que funcionam não têm um curativo especial. Têm diagnóstico cedo, equipe fixa, prazo para reavaliar e registro. E cada tipo de ferida pede um prazo diferente. Passe o mouse sobre um número, como <a class="r" data-i="0" href="https://doi.org/10.1503/cmaj.1041441" target="_blank" rel="noopener" aria-label="Referência 1: Harrison 2005">1</a>, para ver a fonte; no celular, toque nele.</p>
-<nav class="nav" aria-label="Seções"><a href="#servicos">Quem faz bem</a><a href="#tipos">Cada ferida, um caminho</a><a href="#plano">Próximos passos</a><a href="#estante">Estante</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#servicos">Quem faz bem</a><a href="#tipos">Cada ferida, um caminho</a><a href="#fluxo">Fluxo por tipo</a><a href="#plano">Próximos passos</a><a href="#estante">Estante</a></nav>
 <div class="time"><h2>Sem melhora, quando agir?</h2>
 <div class="row"><b>Arterial</b><div><div class="bar"><i class="art" style="width:0"></i><span style="left:10px">Não esperar</span></div><p>Vascular já na suspeita <a class="r" data-i="20" href="https://research.qut.edu.au/ccm/wp-content/uploads/sites/92/2025/11/G4_ALU_20241204_formatted.pdf" target="_blank" rel="noopener" aria-label="Referência 21: QUT 2024">21</a>.</p></div></div>
 <div class="row"><b>Mista</b><div><div class="bar"><i class="mis" style="width:0"></i><span style="left:10px">Não esperar</span></div><p>Vascular assim que identificada <a class="r" data-i="6" href="https://www.rcn.org.uk/-/media/Royal-College-Of-Nursing/Documents/Clinical-Topics/Lower-Limb/NWCSP-Leg-Ulcer-Recommendations-Summary.pdf" target="_blank" rel="noopener" aria-label="Referência 7: NWCSP resumo">7</a>.</p></div></div>
@@ -122,6 +122,64 @@ h3{font-size:22px;line-height:1.2;margin:0}.pl{color:var(--soft);font-size:15px;
 <div><dt>O que fazer</dt><dd>Encaminhe à dermatologia e discuta biópsia.</dd></div>
 <div class="ur"><dt>Cuidado</dt><dd>Na suspeita de pioderma, não desbride antes da avaliação: pode piorar.</dd></div></dl></article>
 </div></section>
+
+<section class="band" id="fluxo"><style>
+.fx{background:var(--page);color:var(--pink);padding:clamp(18px,3vw,34px);box-shadow:10px 12px 0 #0000001f;margin-top:18px}
+.fx h2{margin-bottom:6px}
+.fx-alarm{border:2px solid var(--hot);padding:14px 18px}
+.fx-alarm b{color:var(--hot);font-size:17px}
+.fx-alarm ul{margin:8px 0 0;padding-left:20px}
+.fx-arrow{text-align:center;font-size:24px;line-height:1;color:var(--hot);margin:12px 0 4px}
+.fx-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin-top:26px}
+.fx-n{width:44px;height:44px;border-radius:50%;background:var(--hot);color:var(--page);display:grid;place-items:center;font-weight:700;font-size:18px}
+.fx-step h3{font-size:22px;margin:0 0 4px;color:var(--ink)}
+.fx-q{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fx-ask{font-weight:600;font-size:16px}
+.fx-go{color:var(--hot);font-size:22px;text-align:center;font-weight:700}
+.fx-out{background:light-dark(#f8d9cc,#5b2b38);padding:10px 12px;font-size:15px;color:light-dark(#3a0f1b,#fbe3da)}
+.fx-out b{display:block;font-size:16px;margin-bottom:2px}
+.fx-out span{color:var(--soft)}
+.fx-tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
+.fx-tm div{border:1px solid var(--line);padding:10px 12px;font-size:14px}
+.fx-tm b{display:block;color:var(--hot);font-size:15px}
+.fx-note{font-size:14px;color:var(--soft);margin-top:18px;max-width:75ch}
+@media(max-width:620px){.fx-q{grid-template-columns:minmax(0,1fr);gap:6px}.fx-go{text-align:left;font-size:16px}}
+</style><div class="in"><div class="fx">
+<h2>Do sinal ao plano, em quatro passos</h2>
+<p class="lead">Primeiro verifique urgência. Depois identifique o tipo com cinco perguntas. Em seguida, siga o prazo e o checklist do tipo, detalhados em “Cada ferida, um caminho”, logo acima.</p>
+
+<div class="fx-alarm"><b>Antes de tudo: há sinal de urgência?</b>
+<ul><li>Pus, vermelhidão que avança, febre ou necrose</li><li>Pé subitamente frio, pálido e doloroso</li><li>Dor em repouso, gangrena, ou ITB abaixo de 0,5</li></ul>
+<p style="margin-top:8px">Se sim, encaminhe agora e não siga o fluxo.</p></div>
+<div class="fx-arrow" aria-hidden="true">↓</div>
+
+<div class="fx-step"><div class="fx-n">1</div><div style="min-width:0"><h3>Identifique o tipo</h3><p style="color:var(--soft);font-size:15px;margin-bottom:6px">Cada pergunta leva a um tipo, com o prazo para agir se não houver melhora.</p>
+<div class="fx-q"><div class="fx-ask">Sobre osso, ou em pessoa acamada ou cadeirante?</div><div class="fx-go">→</div><div class="fx-out"><b>Pressão</b><span>2 semanas. Rever alívio de pressão, infecção e nutrição <a class="r" data-i="22" href="https://research.qut.edu.au/ccm/wp-content/uploads/sites/92/2025/11/PI_Flowchart_formatted_20250204-1.pdf" target="_blank" rel="noopener" aria-label="Referência 23: QUT 2025">23</a></span></div></div>
+<div class="fx-q"><div class="fx-ask">Diabetes, com perda de sensibilidade e ferida em ponto de apoio do pé?</div><div class="fx-go">→</div><div class="fx-out"><b>Pé diabético</b><span>4 a 6 semanas; infecção no mesmo dia <a class="r" data-i="21" href="https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf" target="_blank" rel="noopener" aria-label="Referência 22: IWGDF 2023">22</a></span></div></div>
+<div class="fx-q"><div class="fx-ask">Pulso fraco, pé frio, bordas recortadas e pouco exsudato?</div><div class="fx-go">→</div><div class="fx-out"><b>Arterial</b><span>Não esperar; vascular já na suspeita <a class="r" data-i="20" href="https://research.qut.edu.au/ccm/wp-content/uploads/sites/92/2025/11/G4_ALU_20241204_formatted.pdf" target="_blank" rel="noopener" aria-label="Referência 21: QUT 2024">21</a></span></div></div>
+<div class="fx-q"><div class="fx-ask">Perna inchada, perto do tornozelo, com muito exsudato?</div><div class="fx-go">→</div><div class="fx-out"><b>Venosa</b><span>4 semanas (compressão) e 12 semanas (reavaliação geral) <a class="r" data-i="6" href="https://www.rcn.org.uk/-/media/Royal-College-Of-Nursing/Documents/Clinical-Topics/Lower-Limb/NWCSP-Leg-Ulcer-Recommendations-Summary.pdf" target="_blank" rel="noopener" aria-label="Referência 7: NWCSP resumo">7</a></span></div></div>
+<div class="fx-q"><div class="fx-ask">Além dos sinais venosos, há sinais arteriais?</div><div class="fx-go">→</div><div class="fx-out"><b>Mista</b><span>Não esperar; vascular assim que identificada <a class="r" data-i="6" href="https://www.rcn.org.uk/-/media/Royal-College-Of-Nursing/Documents/Clinical-Topics/Lower-Limb/NWCSP-Leg-Ulcer-Recommendations-Summary.pdf" target="_blank" rel="noopener" aria-label="Referência 7: NWCSP resumo">7</a></span></div></div>
+<div class="fx-q"><div class="fx-ask">Nenhuma das anteriores, ou aspecto atípico?</div><div class="fx-go">→</div><div class="fx-out"><b>Não se encaixa</b><span>Dermatologia já na suspeita; discutir biópsia</span></div></div>
+</div></div>
+
+<div class="fx-arrow" aria-hidden="true">↓</div>
+
+<div class="fx-step"><div class="fx-n">2</div><div style="min-width:0"><h3>Preencha o checklist TIMERS a cada visita</h3><p style="color:var(--soft);font-size:15px">A mesma grade vale para todo tipo. O detalhe de cada um está nos cartões acima.</p>
+<div class="fx-tm">
+<div><b>T · Tecido</b>Granulação, fibrina ou necrose; área medida</div>
+<div><b>I · Infecção</b>Sinais locais e sistêmicos; no pé diabético, mesmo dia</div>
+<div><b>M · Umidade</b>Exsudato controlado; pele ao redor íntegra</div>
+<div><b>E · Bordas</b>Avançando ou estagnada; medir a cada visita</div>
+<div><b>R · Reparo</b>Compressão, carga ou alívio de pressão em dia; ITB quando indicado</div>
+<div><b>S · Sensibilidade e contexto</b>Dor, cuidador, adesão e calçado</div>
+</div></div></div>
+
+<div class="fx-arrow" aria-hidden="true">↓</div>
+
+<div class="fx-step"><div class="fx-n">3</div><div style="min-width:0"><h3>Registre e marque a próxima avaliação</h3><p>Tipo da ferida, checklist, foto padronizada e data da próxima avaliação, conforme o prazo do tipo. É esse registro que alimenta o telemonitoramento e os indicadores.</p></div></div>
+
+<p class="fx-note"><b>Nota:</b> a sigla TIMERS e as seis letras são um rascunho, a confirmar pela equipe antes de publicar. Os prazos seguem as referências desta página; a conduta individual depende da avaliação profissional e do protocolo local.</p>
+</div></div></section>
 
 <section class="band pg" id="plano"><style>
 .pl3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px 36px;margin:24px 0 34px}
