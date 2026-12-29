@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A IA na fronteira da matemática</title>
+<meta name="claude:search" content="Infográfico didático em português sobre inteligência artificial na matemática em 2026: Navier-Stokes e a turbulência do avião, a hipótese de Riemann e as chaves digitais, provas verificadas por computador e a busca por dados inventados em artigos científicos. Tem uma atividade de detetive de dados e referências numeradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Cores: céu, tinta, azul do ar, vermelho do giro */
+:root{color-scheme:light;--ceu:#CFE6F2;--tinta:#14263A;--azul:#1D6A96;--verm:#A8330F;--linha:#C9D6DF;--topo:98px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 12px)}
+body{margin:0;background:#fff;color:var(--tinta);font:1.0625rem/1.6 "Source Sans 3","Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Overpass,"Segoe UI",Arial,sans-serif;font-weight:800;line-height:1.12;margin:0 0 .6em;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:68ch}img{display:block;max-width:100%;height:auto}a{color:var(--azul)}
+.w{max-width:1120px;margin:auto;padding:0 20px}section{padding:64px 0}.ceu{background:var(--ceu)}.tinta{background:var(--tinta);color:#fff}.tinta a{color:#BFE2F3}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px;align-items:center}
+figure{margin:0}figcaption{font-size:.94rem;margin-top:10px;max-width:68ch}
+.lede{font-size:1.2rem}sup.c{font-size:.74em;line-height:0;white-space:nowrap}sup.c a{text-decoration:none;font-weight:700;padding:2px 1px}
+.nota{background:#fff;color:var(--tinta);padding:18px 20px;border-radius:10px;max-width:none}.nota p{max-width:88ch}.nota p:last-child{margin:0}
+.foto{margin-top:28px}.foto img{width:100%;max-height:460px;object-fit:cover;border-radius:10px}
+:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.topo{position:static}section{padding:24px 0}}
+</style>
+</head>
+<body>
+
+<!-- ========== TOPO FIXO: logo institucional + navegação ========== -->
+<style>
+.topo{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linha)}
+.topo .id{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:6px;padding-bottom:4px}
+.topo .id a{font:800 1rem/1.2 Overpass,Arial,sans-serif;color:var(--tinta);text-decoration:none}.topo .id img{height:44px;width:auto;flex:none}
+.topo nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:-10px}
+.topo nav a{flex:none;padding:8px 10px;color:var(--tinta);text-decoration:none;font-size:.95rem;border-bottom:3px solid transparent}
+.topo nav a[aria-current]{border-color:var(--verm);font-weight:700}
+</style>
+<header class="topo"><div class="w">
+  <div class="id"><a href="#inicio">A IA na fronteira da matemática</a><img src="img/logo-institucional.png" width="107" height="44" alt="Amor-à-Pele, Faculdade de Enfermagem da UFPel, e PET-Saúde Informação e Saúde Digital, UFPel"></div>
+  <nav aria-label="Seções"><a href="#science">Science</a><a href="#oque">O que é</a><a href="#aviao">Avião</a><a href="#primos">Primos e chaves</a><a href="#outros">Outros problemas</a><a href="#entender">Provar e entender</a><a href="#tao">Terence Tao</a><a href="#dados">Dados inventados</a><a href="#lados">Dois lados</a><a href="#g10">No G10</a><a href="#referencias">Referências</a></nav>
+</div></header>
+
+<main id="inicio">
+<!-- ========== ABERTURA ========== -->
+<style>
+.abre{padding:0;background:var(--ceu)}.abre .cena img{width:100%;height:clamp(210px,40vw,440px);object-fit:cover;object-position:0 50%}
+.abre .txt{padding-top:34px;padding-bottom:40px}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 32px;margin-top:28px}
+.nums b{display:block;font:800 2.3rem/1.1 Overpass,Arial,sans-serif}.nums span{display:block}
+</style>
+<section class="abre">
+  <figure class="cena"><img src="img/01-asa-turbulencia.png" alt="Simulação do ar passando pelo corte de uma asa inclinada: atrás dela formam-se redemoinhos azuis e vermelhos"></figure>
+  <div class="w txt">
+    <h1>A máquina já prova teoremas. Falta a gente entender as provas.</h1>
+    <p class="lede">Em 2026, a inteligência artificial (IA) chegou a problemas de matemática abertos havia décadas, e a revista <i>Science</i> escolheu essa virada como o avanço do ano.⁠<sup class="c">[<a href="#r1">1</a>, <a href="#r2">2</a>]</sup> No mesmo dezembro, buscas feitas com IA encontraram centenas de artigos com números que parecem sorteados por computador.⁠<sup class="c">[<a href="#r3">3</a>, <a href="#r4">4</a>]</sup> Este infográfico mostra o que isso muda, do avião ao curativo.</p>
+    <p>A imagem acima é o corte de uma asa vista de lado. O ar entra pela esquerda e sai em redemoinhos: é a turbulência que as equações de Navier-Stokes descrevem.</p>
+    <div class="nums">
+      <div><b>167 anos</b><span>de espera por uma prova da hipótese de Riemann⁠<sup class="c">[<a href="#r1">1</a>]</sup></span></div>
+      <div><b>88 horas</b><span>para agentes de IA chegarem a um resultado sobre Navier-Stokes⁠<sup class="c">[<a href="#r5">5</a>]</sup></span></div>
+      <div><b>17,4 milhões</b><span>de linhas de código na prova original de Riemann⁠<sup class="c">[<a href="#r6">6</a>]</sup></span></div>
+      <div><b>740 artigos</b><span>sinalizados por números que parecem sorteados⁠<sup class="c">[<a href="#r7">7</a>]</sup></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVISTA SCIENCE ========== -->
+<style>
+.rev{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:32px 56px;align-items:center}.rev .capa img{width:100%;border-radius:4px}
+.rev ul{padding-left:1.1em;margin:0 0 1.4em}.rev li{margin-bottom:.5em;max-width:66ch}
+.video{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:center;color:#fff!important;text-decoration:none;max-width:620px}.video img{width:100%;border-radius:8px}.video b{display:block;font-size:1.1rem;text-decoration:underline;text-underline-offset:3px}.video:hover b{color:#BFE2F3}
+@media(max-width:760px){.rev{grid-template-columns:minmax(0,1fr)}.rev .capa{max-width:270px}}
+@media(max-width:480px){.video{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="science" class="tinta"><div class="w rev">
+  <figure class="capa"><a href="https://www.science.org/toc/science/394/6830"><img src="img/08-capa-science.jpg" width="800" height="1018" alt="Capa da revista Science de 17 de dezembro de 2026, Breakthrough of the Year: uma borboleta com asas de circuito e símbolos matemáticos sai de um chip"></a><figcaption>Capa da edição de 17 de dezembro de 2026. © AAAS/<i>Science</i>.</figcaption></figure>
+  <div>
+    <h2>Por que a <i>Science</i> escolheu a matemática</h2>
+    <p class="lede">Na capa, símbolos matemáticos formam as asas de uma borboleta que nasce de um chip. Uma metamorfose.</p>
+    <p>Todo fim de ano, a revista aponta o avanço científico mais importante. Holden Thorp, seu editor-chefe, conta que a escolha de 2026 surpreendeu pouca gente, depois de tantas notícias sobre problemas antigos resolvidos.⁠<sup class="c">[<a href="#r8">8</a>]</sup> Ele também registra o outro lado:</p>
+    <ul>
+      <li><b>É ciência se ninguém entende?</b> As provas se acumulam e a compreensão fica para trás.⁠<sup class="c">[<a href="#r8">8</a>]</sup></li>
+      <li><b>Há perda humana.</b> Muita gente dedicou anos a esses problemas e viu a máquina chegar antes.⁠<sup class="c">[<a href="#r8">8</a>]</sup></li>
+      <li><b>Não há consenso.</b> Para uns, ciência é uma atividade social e uma resposta sozinha não basta. Para outros, precisamos repensar o que chamamos de ciência.⁠<sup class="c">[<a href="#r8">8</a>]</sup></li>
+    </ul>
+    <a class="video" href="https://youtu.be/-cc1C_UGvjU"><img src="img/09-video-science.jpg" width="727" height="405" alt="Tela inicial do vídeo da revista Science, com o título Math Reborn"><span><b>Assista à explicação da própria Science</b>No YouTube, em inglês: como a nova era da matemática chegou antes do esperado.</span></a>
+    <p style="margin:14px 0 0">Fonte do vídeo:⁠<sup class="c">[<a href="#r9">9</a>]</sup></p>
+  </div>
+</div></section>
+
+<!-- ========== O QUE É ========== -->
+<style>
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;margin:28px 0 44px;padding:0;list-style:none}
+.passos li{border-top:5px solid var(--azul);padding-top:14px}.passos p{margin:0}
+.linha{margin:0;padding:0;list-style:none}.linha li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--linha)}.linha b{font:800 1.15rem/1.4 Overpass,Arial,sans-serif;color:var(--azul)}
+</style>
+<section id="oque"><div class="w">
+  <h2>O que é IA na matemática</h2>
+  <p class="lede">Não é uma calculadora mais rápida. A calculadora faz contas; aqui a máquina procura o <b>argumento</b> que garante que uma afirmação vale sempre. O trabalho tem três tempos.</p>
+  <ol class="passos">
+    <li><h3>Procurar</h3><p>A IA testa milhões de caminhos. O AlphaProof, por exemplo, treinou com milhões de problemas e aprendeu por tentativa e erro.⁠<sup class="c">[<a href="#r10">10</a>]</sup></p></li>
+    <li><h3>Escrever em código</h3><p>A prova é traduzida para o Lean, uma linguagem em que cada passo precisa ser justificado, sem frases vagas.⁠<sup class="c">[<a href="#r6">6</a>, <a href="#r10">10</a>]</sup></p></li>
+    <li><h3>Conferir</h3><p>Um programa pequeno revisa passo a passo. Ele garante a lógica. Se a pergunta foi bem traduzida e o que ela significa, quem responde são pessoas.⁠<sup class="c">[<a href="#r6">6</a>]</sup></p></li>
+  </ol>
+  <h3>Como se chegou até aqui</h3>
+  <ol class="linha">
+    <li><b>2021</b><span>AlphaFold prevê a forma de proteínas com precisão atômica. É biologia, mas mostra a mesma ideia: aprender com dados massivos.⁠<sup class="c">[<a href="#r11">11</a>]</sup></span></li>
+    <li><b>2022</b><span>AlphaTensor descobre formas mais rápidas de multiplicar matrizes, conta que está por trás de quase toda a computação.⁠<sup class="c">[<a href="#r12">12</a>]</sup></span></li>
+    <li><b>2024</b><span>Um sistema com o AlphaProof chega ao nível de medalha de prata na Olimpíada Internacional de Matemática.⁠<sup class="c">[<a href="#r10">10</a>]</sup></span></li>
+    <li><b>2025</b><span>Modelos da DeepMind e da OpenAI chegam ao nível de ouro na mesma prova.⁠<sup class="c">[<a href="#r13">13</a>]</sup></span></li>
+    <li><b>2026</b><span>A IA entra na pesquisa aberta: Navier-Stokes em setembro, Riemann em novembro.⁠<sup class="c">[<a href="#r1">1</a>, <a href="#r14">14</a>]</sup></span></li>
+  </ol>
+</div></section>
+
+<!-- ========== NAVIER-STOKES ========== -->
+<section id="aviao" class="ceu"><div class="w">
+  <h2>Navier-Stokes: por que o avião balança</h2>
+  <div class="duas">
+    <div>
+      <p class="lede">Você já sentiu essas equações na barriga, quando o avião sacudiu.</p>
+      <p>As equações de Navier-Stokes descrevem como líquidos e gases se movem: as correntes do mar, o ar em volta da asa.⁠<sup class="c">[<a href="#r15">15</a>]</sup> Também servem de base para modelar a previsão do tempo e o sangue nas artérias.</p>
+      <p>Elas funcionam muito bem na prática. O que ninguém sabia era se, no papel, poderiam “quebrar”: chegar a uma velocidade <b>infinita</b> em um tempo finito. Os matemáticos chamam isso de explosão.</p>
+    </div>
+    <figure><img src="img/02-aviao-corte.svg" width="600" height="420" alt="Avião visto de cima, com uma linha tracejada na asa indicando o corte usado na simulação"><figcaption>A simulação do topo mostra a fatia marcada em vermelho.</figcaption></figure>
+  </div>
+  <div class="duas" style="margin-top:44px">
+    <figure><img src="img/03-explosao.png" width="1200" height="736" alt="Gráfico esquemático: na equação ideal a velocidade cresce sem limite até um instante; no fluido real ela sobe e se dissipa"><figcaption>Desenho esquemático, sem dados medidos.</figcaption></figure>
+    <div>
+      <h3>O que se afirma ter provado</h3>
+      <p><b>Setembro.</b> A OpenAI anunciou que a explosão é possível quando uma força externa suave empurra o fluido. Foram cerca de 10 mil agentes de IA e 88 horas.⁠<sup class="c">[<a href="#r5">5</a>]</sup></p>
+      <p><b>Novembro.</b> Tristan Buckmaster e Levent Alpöge publicaram uma prova sem força externa, também com muito uso de IA.⁠<sup class="c">[<a href="#r16">16</a>]</sup></p>
+      <p><b>Situação.</b> Nenhuma das duas teve a conferência independente concluída nas fontes que consultamos.⁠<sup class="c">[<a href="#r14">14</a>, <a href="#r16">16</a>]</sup> Um preprint argumenta que o código verificado em setembro não corresponde ao texto da prova.⁠<sup class="c">[<a href="#r17">17</a>]</sup></p>
+    </div>
+  </div>
+  <div class="nota" style="margin-top:36px"><p><b>Então voar ficou perigoso?</b> Não. O ar real é feito de moléculas e não atinge velocidade infinita. O resultado não tem efeito prático imediato.⁠<sup class="c">[<a href="#r18">18</a>]</sup> O valor está em saber onde termina a validade da equação que usamos todos os dias.</p></div>
+  <figure class="foto"><img src="img/foto-aviao-turbulencia.jpg" alt="Asa de avião vista da janela, com nuvens agitadas" onerror="this.closest('figure').remove()"></figure>
+</div></section>
+
+<!-- ========== RIEMANN ========== -->
+<section id="primos"><div class="w">
+  <h2>Riemann: os números por trás do cadeado digital</h2>
+  <div class="duas">
+    <div>
+      <p class="lede">Número primo é o que só se divide por 1 e por ele mesmo: 2, 3, 5, 7, 11… Eles aparecem sem padrão visível.</p>
+      <p>Em 1859, Bernhard Riemann propôs uma regra que diz <b>o quanto a contagem de primos pode se afastar da estimativa suave</b>. A bagunça tem limite. Isso é a hipótese de Riemann.</p>
+      <p>Em 20 de novembro de 2026, Levent Alpöge, matemático da Anthropic, divulgou uma prova feita com a IA Claude.⁠<sup class="c">[<a href="#r6">6</a>]</sup> No dia seguinte, as comunidades do Lean e da biblioteca Mathlib certificaram o enunciado e a prova formal.⁠<sup class="c">[<a href="#r19">19</a>]</sup></p>
+    </div>
+    <figure><img src="img/04-primos.png" width="1200" height="800" alt="Gráfico de 0 a 100: a contagem real de primos sobe em degraus e acompanha de perto uma curva suave, chegando a 25 primos"><figcaption>Há 25 primos até 100. A escada é a contagem real; a curva, a estimativa. Cálculo próprio.</figcaption></figure>
+  </div>
+  <div class="duas" style="margin-top:48px">
+    <figure><img src="img/05-cadeado.svg" width="640" height="400" alt="Multiplicar 7.919 por 104.729 dá 829.348.951 e é fácil; descobrir os dois números a partir do resultado é difícil quando eles são enormes"><figcaption>Os dois números à esquerda são primos. Numa chave real, cada um tem centenas de dígitos.</figcaption></figure>
+    <div>
+      <h3>E o que isso tem a ver com o banco no celular?</h3>
+      <p>O sistema RSA, de 1978, protege mensagens multiplicando dois primos gigantes.⁠<sup class="c">[<a href="#r20">20</a>]</sup> Multiplicar é rápido. Descobrir quais eram os dois é tão demorado que, na prática, tranca a porta.</p>
+      <p>Para fabricar a chave, o computador precisa achar primos grandes. A ligação com Riemann está aí: em 1976, Gary Miller criou um teste de primalidade cuja garantia dependia da hipótese, na forma generalizada.⁠<sup class="c">[<a href="#r19">19</a>, <a href="#r21">21</a>]</sup></p>
+    </div>
+  </div>
+  <div class="nota ceu" style="margin-top:36px;background:var(--ceu)"><p><b>A prova quebra senhas? Não.</b> Ela fala de como os primos se distribuem no conjunto, e não de como descobrir os dois que formam uma chave. Não há caminho conhecido dela para quebrar o RSA.⁠<sup class="c">[<a href="#r19">19</a>]</sup></p><p><b>Senha e chave são coisas diferentes.</b> A senha é a que você inventa e digita. A chave é um número que o aparelho cria sozinho, para proteger o caminho por onde a senha passa.</p><p><b>Há outro alerta, separado.</b> Pesquisas com IA acharam um ataque teórico a certas chaves da nova geração. Ele exigiria computadores quânticos que não existem, e a recomendação segue sendo trocar os sistemas antigos.⁠<sup class="c">[<a href="#r22">22</a>]</sup></p></div>
+  <figure class="foto"><img src="img/foto-celular-cadeado.jpg" alt="Mão segurando celular com tela de cadeado" onerror="this.closest('figure').remove()"></figure>
+</div></section>
+
+<!-- ========== OUTROS ========== -->
+<style>
+.outros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:36px 44px;margin-top:28px}
+.outros article{border-top:1px solid #5C7388;padding-top:16px}.outros p{margin-bottom:.7em}.sit{color:#FFC2AD}
+</style>
+<section id="outros" class="tinta"><div class="w">
+  <h2>Outros problemas do ano, traduzidos</h2>
+  <p class="lede">“Resolvido” esconde situações muito diferentes. Por isso cada item diz em que pé está.</p>
+  <div class="outros">
+    <article><h3>Conjectura jacobiana</h3><p><b>Pense em</b> uma receita que dá para desfazer em cada passo. Dá para desfazer inteira? Com três variáveis, nem sempre.</p><p class="sit">Contraexemplo de julho, conferido por matemáticos independentes.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+    <article><h3>Entregas que não se dividem</h3><p><b>Pense em</b> caminhões e pacotes que precisam ir inteiros por uma rota só. A conjectura de Dinitz-Garg-Goemans prometia um custo limitado para isso, e caiu.</p><p class="sit">Contraexemplo publicado em julho, sem revisão por pares.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+    <article><h3>Multiplicar matrizes</h3><p><b>Pense em</b> filtro de foto, previsão do tempo e a própria IA: tudo usa essa conta. Baixou o limite teórico de quantas operações ela exige.</p><p class="sit">Resultado de outubro, sem revisão por pares; ainda não deixa seu celular mais rápido.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+    <article><h3>Último teorema de Fermat</h3><p><b>Pense em</b> passar um livro a limpo. O teorema já estava provado por Andrew Wiles desde os anos 1990; a IA traduziu uma versão da prova para código.</p><p class="sit">Verificado em Lean, com cerca de 13 milhões de linhas. Não é descoberta nova.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+    <article><h3>Birch e Swinnerton-Dyer</h3><p><b>Pense em</b> curvas elíticas, a família de curvas usada em parte da proteção de aplicativos. A conjectura diz como contar certos pontos delas.</p><p class="sit">Anunciado em 19 de dezembro, com código verificado; muito recente.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+    <article><h3>O pacote de 722</h3><p><b>Pense em</b> uma mudança inteira despejada na sala. Em outubro, a OpenAI publicou 722 trabalhos de uma vez.</p><p class="sit">Pouco mais de 40% com código verificável; três retirados em três dias.⁠<sup class="c">[<a href="#r14">14</a>]</sup></p></article>
+  </div>
+</div></section>
+
+<!-- ========== PROVAR E ENTENDER ========== -->
+<section id="entender" class="ceu"><div class="w">
+  <h2>Certo não é o mesmo que compreendido</h2>
+  <div class="duas">
+    <figure><img src="img/06-pilha-paginas.svg" width="640" height="430" alt="Pilha de 250 mil folhas ao lado de um prédio de oito andares e de uma pessoa, na mesma escala"><figcaption>Conta nossa: 250 mil folhas × 0,1 mm = 25 metros, cerca de oito andares. O número de páginas é o relatado pela imprensa.⁠<sup class="c">[<a href="#r13">13</a>]</sup></figcaption></figure>
+    <div>
+      <p class="lede">Imagine um exame com resultado certo e sem nenhuma explicação. Você trataria o paciente assim?</p>
+      <p>A nota que apresentou a prova de Riemann tinha quatro páginas e não trazia o argumento: o autor disse que ainda não dominava toda a matemática envolvida e liberou só o código.⁠<sup class="c">[<a href="#r6">6</a>]</sup></p>
+      <p>A demonstração foi conferida pela máquina. Agora começa a leitura humana, e já há matemáticos escrevendo versões explicadas.⁠<sup class="c">[<a href="#r23">23</a>]</sup></p>
+      <p>Os próprios divulgadores da <i>Science</i> apontam o risco: resultados que se acumulam mais rápido do que conseguimos compreender, e acesso desigual aos computadores necessários.⁠<sup class="c">[<a href="#r2">2</a>]</sup></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== TERENCE TAO ========== -->
+<style>
+.marcos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:22px 30px;margin:44px 0;padding:0;list-style:none}.marcos li{border-top:1px solid #5C7388;padding-top:12px}.marcos b{display:block;font:800 1.7rem/1.2 Overpass,Arial,sans-serif;color:#FFC2AD}
+</style>
+<section id="tao" class="tinta"><div class="w">
+  <div class="duas">
+    <figure><img src="img/10-terence-tao.jpg" width="1200" height="900" style="border-radius:8px" alt="Retrato ilustrado de Terence Tao em formas geométricas coloridas, de óculos e camisa azul, com fórmulas ao fundo"><figcaption>Retrato gerado por IA, publicado pela <i>UCLA Magazine</i>.⁠<sup class="c">[<a href="#r24">24</a>]</sup></figcaption></figure>
+    <div>
+      <h2>Terence Tao, o lado humano dessa história</h2>
+      <p class="lede">Quando surge uma prova feita por IA, muita gente espera para ouvir o que ele acha.</p>
+      <p>Tao é professor da Universidade da Califórnia em Los Angeles (UCLA). Um colega o apelidou de “Mozart da matemática”, pela naturalidade com que as ideias saem.⁠<sup class="c">[<a href="#r24">24</a>]</sup> Não existe ranking oficial de melhor matemático do mundo, mas ele costuma estar entre os primeiros nomes lembrados. O motivo é a rara mistura de profundidade com variedade: ele produz em áreas muito diferentes entre si.⁠<sup class="c">[<a href="#r25">25</a>]</sup></p>
+    </div>
+  </div>
+  <ol class="marcos">
+    <li><b>2 anos</b>já lia, e usava blocos para ensinar crianças maiores a contar⁠<sup class="c">[<a href="#r24">24</a>]</sup></li>
+    <li><b>9 anos</b>acompanhava matemática de nível universitário⁠<sup class="c">[<a href="#r24">24</a>]</sup></li>
+    <li><b>13 anos</b>ouro na Olimpíada Internacional, o mais jovem da história⁠<sup class="c">[<a href="#r25">25</a>, <a href="#r26">26</a>]</sup></li>
+    <li><b>20 anos</b>doutor por Princeton⁠<sup class="c">[<a href="#r24">24</a>]</sup></li>
+    <li><b>31 anos</b>Medalha Fields, comparada a um Nobel da matemática⁠<sup class="c">[<a href="#r27">27</a>]</sup></li>
+  </ol>
+  <div class="bal">
+    <div><h3>O que ele tem a ver com a saúde</h3><p>Há cerca de 20 anos, Tao trabalhou com um estatístico e um engenheiro em uma forma de reconstruir imagens a partir de poucos dados. A ideia ajudou depois a acelerar exames de ressonância magnética.⁠<sup class="c">[<a href="#r24">24</a>]</sup> Matemática pura, menos tempo dentro do aparelho.</p></div>
+    <div><h3>O que ele pensa da IA</h3><p>Usa e defende, sobretudo para explorar muitos problemas e barrar provas erradas. Mas alerta: quem entrega a tarefa à máquina pode não aprender. Ele dá um exemplo próprio: desde que usa GPS, sente que perde parte do senso de lugar.⁠<sup class="c">[<a href="#r24">24</a>]</sup></p></div>
+  </div>
+</div></section>
+
+<!-- ========== DADOS INVENTADOS ========== -->
+<style>
+.det{border:2px solid var(--tinta);border-radius:12px;padding:22px;margin:36px 0}.det .bt{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.det button{font:700 1rem "Source Sans 3",Arial,sans-serif;min-height:46px;padding:8px 18px;border:2px solid var(--azul);background:#fff;color:var(--azul);border-radius:8px;cursor:pointer}.det button[aria-pressed=true]{background:var(--azul);color:#fff}
+.det table{border-collapse:collapse;width:100%;max-width:560px;font-variant-numeric:tabular-nums}.det th,.det td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--linha)}.det .ok{font-weight:700;color:var(--verm)}#ver{font-weight:700;font-size:1.12rem;margin:16px 0 0;min-height:3.2em}
+.barra{display:grid;grid-template-columns:1fr 64px;gap:4px 12px;align-items:center;margin-bottom:16px}.barra span{grid-column:1/-1}.barra i{display:block;height:28px;background:#E4EBF0}.barra i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c)}.barra b{font:800 1.4rem Overpass,Arial,sans-serif}
+@media(max-width:480px){.det{padding:16px}.det table{font-size:.88rem}}
+</style>
+<section id="dados"><div class="w">
+  <h2>Dados massivos: a IA como detetive de artigos</h2>
+  <div class="duas">
+    <div>
+      <p class="lede">Dois grupos vasculharam cerca de 9 milhões de artigos. Em 740, apareceram valores muito parecidos com os de um sorteador de computador.⁠<sup class="c">[<a href="#r3">3</a>, <a href="#r7">7</a>]</sup></p>
+      <p>O truque é simples. O computador não sorteia de verdade: ele segue uma receita que começa num número, a <b>semente</b>. Mesma semente, mesma lista, sempre.</p>
+      <p>Muita gente usa sementes famosas, como 42. Bastou gerar essas listas e procurar por elas nos dados publicados. O levantamento de uma das equipes inclui 168 artigos só na <i>Nature Communications</i>.⁠<sup class="c">[<a href="#r7">7</a>]</sup></p>
+    </div>
+    <figure><img src="img/07-semente42.png" width="1200" height="832" alt="Dois gráficos: em cima, medidas independentes que não coincidem com a lista da semente 42; embaixo, a lista gerada pela semente 42 coincide em todos os pontos"><figcaption>Círculos: lista da semente 42. Pontos: dados comparados. Exemplo simulado por nós.</figcaption></figure>
+  </div>
+
+  <div class="det">
+    <h3>Seja o detetive: qual semente gerou estas “medidas”?</h3>
+    <p>Suponha que um artigo traga esta coluna de consumo de oxigênio. Teste as sementes. A tabela é uma recriação didática, com a mesma fórmula descrita em um dos casos.⁠<sup class="c">[<a href="#r7">7</a>]</sup></p>
+    <div class="bt" role="group" aria-label="Escolha a semente"><button type="button" data-s="0">Semente 0</button><button type="button" data-s="1">Semente 1</button><button type="button" data-s="42">Semente 42</button><button type="button" data-s="123">Semente 123</button></div>
+    <table><thead><tr><th>No “artigo”</th><th>Na receita</th></tr></thead><tbody id="tab"></tbody></table>
+    <p id="ver" aria-live="polite">Escolha uma semente para comparar.</p>
+  </div>
+
+  <div class="duas" style="align-items:start">
+    <div>
+      <h3>Olhar o dado bruto muda tudo</h3>
+      <p>O problema é anterior à IA. Um editor analisou 526 ensaios clínicos enviados à revista <i>Anaesthesia</i> e anotou em quantos encontrou dados falsos:⁠<sup class="c">[<a href="#r28">28</a>]</sup></p>
+      <div class="barra"><span>Só com o resumo dos dados (6 de 373)</span><i style="--p:2%;--c:var(--azul)"></i><b>2%</b></div>
+      <div class="barra"><span>Com a planilha paciente por paciente (67 de 153)</span><i style="--p:44%;--c:var(--verm)"></i><b>44%</b></div>
+      <p>É uma revista e um avaliador; os números não valem para toda a medicina. A lição vale: sem a planilha, quase nada aparece.</p>
+    </div>
+    <div>
+      <h3>Cuidado antes de acusar</h3>
+      <p>Sinalizado não quer dizer fraude. Pode ser número provisório que ninguém trocou ou simulação que o texto esqueceu de avisar. As listas ainda não passaram por revisão por pares, e um pesquisador citado contestou o método.⁠<sup class="c">[<a href="#r7">7</a>]</sup></p>
+      <p>E 740 é o que <b>esse</b> teste alcança: ele só enxerga sementes comuns. Não mede quantos artigos ruins existem.</p>
+      <p>A fraude organizada vai além: um estudo de 2025 estima que as publicações fraudulentas crescem bem mais rápido que a ciência legítima.⁠<sup class="c">[<a href="#r29">29</a>]</sup></p>
+    </div>
+  </div>
+  <figure class="foto"><img src="img/foto-planilha-lupa.jpg" alt="Lupa sobre planilha impressa cheia de números" onerror="this.closest('figure').remove()"></figure>
+</div></section>
+
+<!-- ========== DOIS LADOS ========== -->
+<style>.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px 56px;margin-top:24px}.bal ul{padding-left:1.1em;margin:0}.bal li{margin-bottom:.8em}</style>
+<section id="lados" class="ceu"><div class="w">
+  <h2>A mesma ferramenta limpa e suja a ciência</h2>
+  <div class="bal">
+    <div><h3>O que melhora</h3><ul>
+      <li>Provas longas passam por conferência de cada passo, sem depender só de confiança.⁠<sup class="c">[<a href="#r6">6</a>]</sup></li>
+      <li>Dado copiado de um sorteador, que passou por revisores, agora pode ser achado em escala. Editoras já começaram a investigar.⁠<sup class="c">[<a href="#r3">3</a>]</sup></li>
+      <li>Quem usa IA na pesquisa publica cerca de 3 vezes mais artigos e recebe quase 5 vezes mais citações.⁠<sup class="c">[<a href="#r30">30</a>]</sup></li></ul></div>
+    <div><h3>O que preocupa</h3><ul>
+      <li>O conjunto da ciência encolhe: 4,6% menos temas estudados e 22% menos interação entre cientistas.⁠<sup class="c">[<a href="#r30">30</a>]</sup></li>
+      <li>Artigo “por quilo” também ficou mais fácil. As entradas de matemática no arXiv subiram 33,5% até agosto, em relação a 2025; os autores veem sinais compatíveis com o uso de IA.⁠<sup class="c">[<a href="#r31">31</a>]</sup></li>
+      <li>Produzir ficou barato e revisar virou o gargalo.⁠<sup class="c">[<a href="#r5">5</a>]</sup></li></ul></div>
+  </div>
+</div></section>
+
+<!-- ========== G10 ========== -->
+<style>.g{counter-reset:n;list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px}.g li{border-top:5px solid var(--verm);padding-top:12px}.g p{margin:0}</style>
+<section id="g10"><div class="w">
+  <h2>O que isso ensina a quem cuida de feridas</h2>
+  <p class="lede">Área da ferida, dor e datas de troca também são dados. Se um dia alguém os conferir, a história precisa fechar. Estas são sugestões nossas para o grupo.</p>
+  <ul class="g">
+    <li><h3>Guarde a origem</h3><p>Foto com régua, data e quem mediu. O número final deve levar de volta à foto.</p></li>
+    <li><h3>Nunca invente para completar</h3><p>Faltou a medida? Deixe em branco e escreva “não medido”. Número provisório costuma ficar para sempre.</p></li>
+    <li><h3>Avise quando for exemplo</h3><p>Dado de treino ou simulação vai em outro arquivo, com aviso no nome e na tabela.</p></li>
+    <li><h3>Peça a explicação à IA</h3><p>Se a ferramenta sugere algo e ninguém da equipe sabe dizer por quê, ainda não é hora de usar.</p></li>
+    <li><h3>Proteja o paciente</h3><p>Nome, foto identificável e prontuário não entram em chatbot aberto.</p></li>
+    <li><h3>Leia além do nome da revista</h3><p>Procure os dados do estudo. Revista famosa também apareceu na lista.⁠<sup class="c">[<a href="#r7">7</a>]</sup></p></li>
+  </ul>
+  <h3 style="margin-top:48px">Para conversar em grupo</h3>
+  <p>Você aceitaria um protocolo de curativo que uma IA garante ser o melhor, mas que ninguém consegue explicar? O que precisaria ver antes de dizer sim?</p>
+</div></section>
+</main>
+
+<!-- ========== REFERÊNCIAS ========== -->
+<style>#referencias{border-top:1px solid var(--linha)}#referencias ol{padding-left:2em;margin:0}#referencias li{margin-bottom:.9em;overflow-wrap:anywhere;font-size:1rem}#referencias li:target{background:var(--ceu)}#referencias span{color:#4A5D6E}
+.fim{border-top:1px solid var(--linha);padding:26px 0;text-align:center;font-size:.9rem}.fim p{margin:0 auto .5em}</style>
+<section id="referencias"><div class="w">
+  <h2>Referências</h2>
+  <style>
+.est{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:26px 4px 0;border-bottom:12px solid var(--tinta);margin:22px 0 10px}
+.est a{flex:1 0 30px;height:var(--h);background:var(--k);color:#fff;text-decoration:none;font:800 .95rem Overpass,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 0 8px;border-radius:3px 3px 0 0;transition:transform .15s}.est a:hover,.est a:focus-visible{transform:translateY(-12px)}
+.est a span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .82rem "Source Sans 3",Arial,sans-serif;white-space:nowrap;overflow:hidden;color:#fff!important;max-height:calc(var(--h) - 46px);text-overflow:ellipsis}
+.cores{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 28px;padding:0;list-style:none;font-size:.95rem}.cores i{display:inline-block;width:14px;height:14px;margin-right:7px;border-radius:3px;vertical-align:-2px}
+</style>
+  <p>Passe o mouse em um livro para ver a ficha; clique ou toque para fixá-la. O mesmo vale para os números ao longo do texto.</p>
+  <div class="est" id="est"></div><ul class="cores" id="cores"></ul>
+  <p>Numeradas pela ordem em que aparecem. Cada item diz o que foi consultado: página completa, resumo ou só o registro bibliográfico. Itens marcados “Preprint” ainda não passaram por revisão por pares.</p>
+  <ol>
+<li id="r1">HOWARTH, T. Math’s metamorphosis: the AI revolution in math is Science’s 2026 Breakthrough of the Year. <b>Science</b>, v. 394, n. 6830, p. 1290-1291, 17 dez. 2026. <a href="https://www.science.org/toc/science/394/6830">www.science.org/toc/science/394/6830</a>. <span>Consultado: sumário da edição; acesso em 29 dez. 2026.</span></li>
+<li id="r2">BECKWITH, W. Breakthrough of the Year: AI’s transformation of mathematics. <b>AAAS/EurekAlert!</b>, 17 dez. 2026. <a href="https://www.eurekalert.org/news-releases/1155717">www.eurekalert.org/news-releases/1155717</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r3">NADDAF, M.; GARISTO, D. AI flags hundreds of papers with data seemingly created by random number generators. <b>Nature</b>, notícia, 17 dez. 2026. <a href="https://doi.org/10.1038/d41586-026-04116-6">doi.org/10.1038/d41586-026-04116-6</a>. <span>Consultado: trechos e registro no Crossref; acesso em 29 dez. 2026.</span></li>
+<li id="r4">CHO, A. AI finds hundreds of papers with purported ‘data’ from random number generators. <b>Science</b>, v. 394, p. 1286-1287, 17 dez. 2026. <a href="https://doi.org/10.1126/science.aep1011">doi.org/10.1126/science.aep1011</a>. <span>Consultado: registro no Crossref; acesso em 29 dez. 2026.</span></li>
+<li id="r5">GUSEV, S.; BERNAL NEIRA, D. E. AI agent swarms as researchers: progress, challenges, and open questions. <b>arXiv</b>:2609.35719, 2026. Preprint. <a href="https://arxiv.org/abs/2609.35719">arxiv.org/abs/2609.35719</a>. <span>Consultado: texto, em parte; acesso em 29 dez. 2026.</span></li>
+<li id="r6">FUKUI, H. The referee was right, and so was Lean: proof, peer review, and the machine, 1665–2026. <b>arXiv</b>:2611.38553, 2026. Preprint. <a href="https://arxiv.org/abs/2611.38553">arxiv.org/abs/2611.38553</a>. <span>Consultado: resumo e trechos; acesso em 29 dez. 2026.</span></li>
+<li id="r7">MANUSIGHTS. AI scans flagged 740 papers for data that looks machine-made. Dez. 2026. Resume os relatórios de Blacklight e Metascience Observatory. <a href="https://manusights.com/newsletter/ai-scans-flagged-740-papers-for-data-that-looks-machine-made">manusights.com/newsletter/ai-scans-flagged-740-papers-for-data-that-looks-machine-made</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r8">THORP, H. AI in math is Breakthrough of the Year: is it science if nobody understands it? <b>Science Forever</b>, 18 dez. 2026. <a href="https://www.science-forever.com/p/ai-in-math-is-breakthrough-of-the">www.science-forever.com/p/ai-in-math-is-breakthrough-of-the</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r9">SCIENCE MAGAZINE. How the new era of math arrived faster than anyone expected. Vídeo. <b>YouTube</b>, 2026. <a href="https://youtu.be/-cc1C_UGvjU">youtu.be/-cc1C_UGvjU</a>. <span>Consultado: título e tela inicial; o vídeo não foi assistido; acesso em 29 dez. 2026.</span></li>
+<li id="r10">HUBERT, T. <i>et al.</i> Olympiad-level formal mathematical reasoning with reinforcement learning. <b>Nature</b>, v. 651, n. 8106, p. 607-613, 2026. <a href="https://doi.org/10.1038/s41586-025-09833-y">doi.org/10.1038/s41586-025-09833-y</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r11">JUMPER, J. <i>et al.</i> Highly accurate protein structure prediction with AlphaFold. <b>Nature</b>, v. 596, n. 7873, p. 583-589, 2021. <a href="https://doi.org/10.1038/s41586-021-03819-2">doi.org/10.1038/s41586-021-03819-2</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r12">FAWZI, A. <i>et al.</i> Discovering faster matrix multiplication algorithms with reinforcement learning. <b>Nature</b>, v. 610, n. 7930, p. 47-53, 2022. <a href="https://doi.org/10.1038/s41586-022-05172-4">doi.org/10.1038/s41586-022-05172-4</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r13">GARCÍA GONZÁLEZ, J. De fallar cálculos básicos a 722 hallazgos de golpe: la IA matemática es el avance científico de 2026, pero su cara B divide a la ciencia. <b>El Confidencial</b>, 17 dez. 2026. <a href="https://www.elconfidencial.com/tecnologia/ciencia/2026-12-17/ia-matematica-avance-cientifico-2026-su-cara-b-alarma-expertos-1qrt_4486972/">www.elconfidencial.com/tecnologia/ciencia/2026-12-17/ia-matematica-avance-cientifico-2026-su-cara-b-alarma-expertos-1qrt_4486972/</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r14">WIKIPEDIA. List of mathematical discoveries made with artificial intelligence. Versão de dez. 2026. Usada só como índice de resultados e situação de verificação. <a href="https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence">en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence</a>. <span>Consultado: página, em parte; acesso em 29 dez. 2026.</span></li>
+<li id="r15">QUANTA MAGAZINE. Using AI, mathematicians find hidden glitches in fluid equations. 9 jan. 2026. <a href="https://www.quantamagazine.org/using-ai-mathematicians-find-hidden-glitches-in-fluid-equations-20260109/">www.quantamagazine.org/using-ai-mathematicians-find-hidden-glitches-in-fluid-equations-20260109/</a>. <span>Consultado: trechos; acesso em 29 dez. 2026.</span></li>
+<li id="r16">APPLE SCOOP. Did AI solve Navier-Stokes? The unforced blowup proof explained. Nov. 2026. <a href="https://applescoop.org/story/navier-stokes-unforced-blowup-proof-ai-buckmaster-alpoge-explained">applescoop.org/story/navier-stokes-unforced-blowup-proof-ai-buckmaster-alpoge-explained</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r17">BASTOUNIS, A.; CIRCELLI, F.; HANSEN, A. C. Navier-Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs. <b>arXiv</b>:2610.08144, 2026. Preprint. <a href="https://arxiv.org/abs/2610.08144">arxiv.org/abs/2610.08144</a>. <span>Consultado: resumo; acesso em 29 dez. 2026.</span></li>
+<li id="r18">KAKAES, K. AI has solved one of math’s $1 million Millennium Prize Problems. <b>Quanta Magazine</b>, 8 set. 2026. <a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/">www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r19">NACIONALE. Would a Riemann hypothesis proof break encryption? No. Here’s what it would change. 20 nov. 2026, atualizado em 22 nov. <a href="https://www.nacionale.com/en/articles/would-riemann-hypothesis-proof-break-encryption-what-it-would-change-alpoge-claude">www.nacionale.com/en/articles/would-riemann-hypothesis-proof-break-encryption-what-it-would-change-alpoge-claude</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r20">RIVEST, R. L.; SHAMIR, A.; ADLEMAN, L. A method for obtaining digital signatures and public-key cryptosystems. <b>Communications of the ACM</b>, v. 21, n. 2, p. 120-126, 1978. <a href="https://doi.org/10.1145/359340.359342">doi.org/10.1145/359340.359342</a>. <span>Consultado: registro no Crossref; acesso em 29 dez. 2026.</span></li>
+<li id="r21">MILLER, G. L. Riemann’s hypothesis and tests for primality. <b>Journal of Computer and System Sciences</b>, v. 13, n. 3, p. 300-317, 1976. <a href="https://doi.org/10.1016/S0022-0000(76)80043-8">doi.org/10.1016/S0022-0000(76)80043-8</a>. <span>Consultado: registro no Crossref; acesso em 29 dez. 2026.</span></li>
+<li id="r22">KATWALA, A. Anthropic’s bombshell cryptography breakthrough is kind of fine, actually. <b>MIT Technology Review</b>, 1 dez. 2026. <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r23">BANKS, W. D. The Alpöge-Claude proof of the Riemann hypothesis. <b>arXiv</b>:2612.09198, 2026. Preprint. <a href="https://arxiv.org/abs/2612.09198">arxiv.org/abs/2612.09198</a>. <span>Consultado: resumo e sumário; acesso em 29 dez. 2026.</span></li>
+<li id="r24">WOLPERT, S. The Tao of Tao. <b>UCLA Magazine</b>, 6 out. 2026. <a href="https://newsroom.ucla.edu/magazine/terence-tao-math-artificial-intelligence-alpha-research">newsroom.ucla.edu/magazine/terence-tao-math-artificial-intelligence-alpha-research</a>. <span>Consultado: página completa; acesso em 29 dez. 2026.</span></li>
+<li id="r25">MACTUTOR. Terence Chi-Shen Tao. University of St Andrews. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Tao/">mathshistory.st-andrews.ac.uk/Biographies/Tao/</a>. <span>Consultado: trechos; acesso em 29 dez. 2026.</span></li>
+<li id="r26">WIKIPEDIA. Terence Tao. <a href="https://en.wikipedia.org/wiki/Terence_Tao">en.wikipedia.org/wiki/Terence_Tao</a>. <span>Consultado: trechos; acesso em 29 dez. 2026.</span></li>
+<li id="r27">BERNSTEIN, M. F. Mind of a mathematician. <b>Princeton Alumni Weekly</b>, 4 nov. 2019. <a href="https://paw.princeton.edu/article/mind-mathematician">paw.princeton.edu/article/mind-mathematician</a>. <span>Consultado: trechos; acesso em 29 dez. 2026.</span></li>
+<li id="r28">CARLISLE, J. B. False individual patient data and zombie randomised controlled trials submitted to Anaesthesia. <b>Anaesthesia</b>, v. 76, n. 4, p. 472-479, 2021. <a href="https://doi.org/10.1111/anae.15263">doi.org/10.1111/anae.15263</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r29">RICHARDSON, R. A. K. <i>et al.</i> The entities enabling scientific fraud at scale are large, resilient, and growing rapidly. <b>PNAS</b>, v. 122, n. 32, e2420092122, 2025. Com correção publicada (10.1073/pnas.2643561124). <a href="https://doi.org/10.1073/pnas.2420092122">doi.org/10.1073/pnas.2420092122</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r30">HAO, Q. <i>et al.</i> Artificial intelligence tools expand scientists’ impact but contract science’s focus. <b>Nature</b>, v. 649, n. 8099, p. 1237-1243, 2026. <a href="https://doi.org/10.1038/s41586-025-09922-y">doi.org/10.1038/s41586-025-09922-y</a>. <span>Consultado: resumo no PubMed; acesso em 29 dez. 2026.</span></li>
+<li id="r31">NEE, X.; ZHONG, H.; NI, X. The generative AI gold rush in theoretical and computational research. <b>arXiv</b>:2609.04872, 2026. Preprint. <a href="https://arxiv.org/abs/2609.04872">arxiv.org/abs/2609.04872</a>. <span>Consultado: resumo; acesso em 29 dez. 2026.</span></li>
+  </ol>
+  <h3 style="margin-top:36px">Imagens</h3>
+  <p>As figuras 01 a 07 foram feitas para este infográfico. A capa e a tela do vídeo são da revista <i>Science</i> (© AAAS), e o retrato de Terence Tao é da <i>UCLA Magazine</i>; aparecem aqui como citação, com link para a fonte. A asa vem de uma simulação simplificada, em duas dimensões, que resolve de forma aproximada as equações de Navier-Stokes; é ilustração, não projeto de aeronave.</p>
+</div></section>
+<footer class="fim"><div class="w"><p>Infográfico elaborado pelos projetos Amor à Pele e PET-Saúde Digital G10 Feridas Crônicas, UFPel, em Dezembro de 2026.</p><p>Texto e figuras produzidos com apoio da IA Claude, da Anthropic, empresa citada na seção sobre Riemann.</p></div></footer>
+
+<!-- ========== FICHA DA REFERÊNCIA ========== -->
+<style>
+#pop{position:fixed;z-index:20;width:min(430px,calc(100vw - 20px));background:#fff;color:var(--tinta);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #14263A33,0 14px 34px #14263A4D}#pop[hidden]{display:none}
+#pop p{margin:0}.ptop{display:flex;justify-content:space-between;gap:14px;background:var(--k);color:#fff;padding:11px 16px}.ptop span{flex:none}
+.pcorpo{display:flex;gap:14px;padding:14px 16px}.pcorpo img{width:84px;height:auto;align-self:flex-start;flex:none}.pcorpo .pt{font:800 1.08rem/1.25 Overpass,Arial,sans-serif}.pcorpo .pp{margin:7px 0;font-style:italic}.pcorpo .pa{font-size:.94rem;color:#4A5D6E}
+.pac{display:flex;gap:22px;padding:0 16px 8px}.pac a{min-height:44px;display:flex;align-items:center;font-weight:700}
+</style>
+<div id="pop" role="dialog" aria-label="Ficha da referência" hidden></div>
+
+<script>
+{
+  /* Detetive de sementes: listas geradas com NumPy, fórmula 3,58 + 0,25 × sorteio normal */
+  const L={"0": ["4,02101308649192", "3,68003930209181", "3,82468449602644", "4,14022329980036", "4,04688949753749", "3,33568053003090"], "1": ["3,98608634091581", "3,42706089658748", "3,44795706193414", "3,31175784446096", "3,79635190733117", "3,00461532577993"], "42": ["3,70417853825281", "3,54543392470720", "3,74192213452517", "3,96075746410201", "3,52146165631917", "3,52146576076270"], "123": ["3,30859234917486", "3,82933636164590", "3,65074462451300", "3,20342632152048", "3,43534993700787", "3,99285913427429"]}, alvo=L[42], tab=document.getElementById('tab'), ver=document.getElementById('ver');
+  const bts=[...document.querySelectorAll('.det button')];
+  const pinta=s=>{
+    tab.replaceChildren(...alvo.map((v,i)=>{
+      const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');
+      a.textContent=v; b.textContent=s?L[s][i]:'?'; if(s&&L[s][i]===v){b.className='ok';b.textContent+=' ='}
+      tr.append(a,b); return tr}));
+    if(!s) return;
+    const n=alvo.filter((v,i)=>v===L[s][i]).length;
+    ver.textContent=n===6?'6 de 6 iguais, até a 14ª casa decimal. Medida real nenhuma faz isso: estes números saíram da semente 42.':n+' de 6 iguais. Não foi esta semente; tente outra.';
+    bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+  };
+  bts.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pinta(b.dataset.s))}); pinta();
+  /* Fichas das referências: mouse mostra, clique ou toque fixa, Esc fecha */
+  const F=[{"t": "Revista científica", "l": "Howarth", "v": "Science", "a": "2026", "u": "Tom Howarth", "p": "A metamorfose da matemática", "i": "img/08-capa-science.jpg", "o": "Math’s metamorphosis", "h": "https://www.science.org/toc/science/394/6830"}, {"t": "Jornalismo e divulgação", "l": "Beckwith", "v": "AAAS/EurekAlert!", "a": "2026", "u": "Walter Beckwith", "p": "Avanço do ano: a transformação da matemática pela IA", "i": 0, "o": "Breakthrough of the Year: AI’s transformation of mathematics", "h": "https://www.eurekalert.org/news-releases/1155717"}, {"t": "Jornalismo e divulgação", "l": "Naddaf; Garisto", "v": "Nature (notícia)", "a": "2026", "u": "Miryam Naddaf e Dan Garisto", "p": "IA sinaliza centenas de artigos com dados que parecem sorteados", "i": 0, "o": "AI flags hundreds of papers with data seemingly created by random number generators", "h": "https://doi.org/10.1038/d41586-026-04116-6"}, {"t": "Jornalismo e divulgação", "l": "Cho", "v": "Science (notícia)", "a": "2026", "u": "Adrian Cho", "p": "IA acha centenas de artigos com “dados” de geradores aleatórios", "i": "img/08-capa-science.jpg", "o": "AI finds hundreds of papers with purported ‘data’ from random number generators", "h": "https://doi.org/10.1126/science.aep1011"}, {"t": "Preprint (sem revisão por pares)", "l": "Gusev; Bernal Neira", "v": "arXiv", "a": "2026", "u": "Sergey Gusev e David E. Bernal Neira, Purdue University", "p": "Enxames de agentes de IA como pesquisadores", "i": 0, "o": "AI agent swarms as researchers: progress, challenges, and open questions", "h": "https://arxiv.org/abs/2609.35719"}, {"t": "Preprint (sem revisão por pares)", "l": "Fukui", "v": "arXiv", "a": "2026", "u": "Hiroki Fukui", "p": "O revisor tinha razão, e o Lean também", "i": 0, "o": "The referee was right, and so was Lean: proof, peer review, and the machine, 1665–2026", "h": "https://arxiv.org/abs/2611.38553"}, {"t": "Jornalismo e divulgação", "l": "Manusights", "v": "Manusights", "a": "2026", "u": "Manusights", "p": "Buscas com IA sinalizam 740 artigos com dados que parecem feitos por máquina", "i": 0, "o": "AI scans flagged 740 papers for data that looks machine-made", "h": "https://manusights.com/newsletter/ai-scans-flagged-740-papers-for-data-that-looks-machine-made"}, {"t": "Jornalismo e divulgação", "l": "Thorp", "v": "Science Forever", "a": "2026", "u": "Holden Thorp, editor-chefe da Science", "p": "IA na matemática é o avanço do ano: é ciência se ninguém entende?", "i": "img/08-capa-science.jpg", "o": "AI in math is Breakthrough of the Year: is it science if nobody understands it?", "h": "https://www.science-forever.com/p/ai-in-math-is-breakthrough-of-the"}, {"t": "Jornalismo e divulgação", "l": "Vídeo da Science", "v": "YouTube", "a": "2026", "u": "Science Magazine", "p": "Como a nova era da matemática chegou antes do esperado", "i": "img/09-video-science.jpg", "o": "How the new era of math arrived faster than anyone expected", "h": "https://youtu.be/-cc1C_UGvjU"}, {"t": "Revista científica", "l": "Hubert e col.", "v": "Nature", "a": "2026", "u": "Thomas Hubert e colaboradores, Google DeepMind", "p": "Raciocínio matemático formal em nível de olimpíada, com aprendizado por reforço", "i": 0, "o": "Olympiad-level formal mathematical reasoning with reinforcement learning", "h": "https://doi.org/10.1038/s41586-025-09833-y"}, {"t": "Revista científica", "l": "Jumper e col.", "v": "Nature", "a": "2021", "u": "John Jumper e colaboradores, DeepMind", "p": "Previsão muito precisa da estrutura de proteínas com o AlphaFold", "i": 0, "o": "Highly accurate protein structure prediction with AlphaFold", "h": "https://doi.org/10.1038/s41586-021-03819-2"}, {"t": "Revista científica", "l": "Fawzi e col.", "v": "Nature", "a": "2022", "u": "Alhussein Fawzi e colaboradores, DeepMind", "p": "Descoberta de algoritmos mais rápidos para multiplicar matrizes", "i": 0, "o": "Discovering faster matrix multiplication algorithms with reinforcement learning", "h": "https://doi.org/10.1038/s41586-022-05172-4"}, {"t": "Jornalismo e divulgação", "l": "García González", "v": "El Confidencial", "a": "2026", "u": "Jorge García González", "p": "De errar contas básicas a 722 achados de uma vez", "i": 0, "o": "De fallar cálculos básicos a 722 hallazgos de golpe: la IA matemática es el avance científico de 2026, pero su cara B divide a la ciencia", "h": "https://www.elconfidencial.com/tecnologia/ciencia/2026-12-17/ia-matematica-avance-cientifico-2026-su-cara-b-alarma-expertos-1qrt_4486972/"}, {"t": "Enciclopédia", "l": "Lista de descobertas", "v": "Wikipedia", "a": "2026", "u": "Vários autores", "p": "Lista de descobertas matemáticas feitas com IA", "i": 0, "o": "List of mathematical discoveries made with artificial intelligence", "h": "https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence"}, {"t": "Jornalismo e divulgação", "l": "Quanta", "v": "Quanta Magazine", "a": "2026", "u": "Quanta Magazine", "p": "Com IA, matemáticos acham falhas ocultas nas equações dos fluidos", "i": 0, "o": "Using AI, mathematicians find hidden glitches in fluid equations", "h": "https://www.quantamagazine.org/using-ai-mathematicians-find-hidden-glitches-in-fluid-equations-20260109/"}, {"t": "Jornalismo e divulgação", "l": "Apple Scoop", "v": "Apple Scoop", "a": "2026", "u": "Apple Scoop", "p": "A IA resolveu Navier-Stokes? A prova sem força externa explicada", "i": 0, "o": "Did AI solve Navier-Stokes? The unforced blowup proof explained", "h": "https://applescoop.org/story/navier-stokes-unforced-blowup-proof-ai-buckmaster-alpoge-explained"}, {"t": "Preprint (sem revisão por pares)", "l": "Bastounis e col.", "v": "arXiv", "a": "2026", "u": "Alexander Bastounis, Fabian Circelli e Anders C. Hansen", "p": "Navier-Stokes perdido na tradução", "i": 0, "o": "Navier-Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs", "h": "https://arxiv.org/abs/2610.08144"}, {"t": "Jornalismo e divulgação", "l": "Kakaes", "v": "Quanta Magazine", "a": "2026", "u": "Konstantin Kakaes", "p": "A IA resolveu um dos Problemas do Milênio", "i": 0, "o": "AI has solved one of math’s $1 million Millennium Prize Problems", "h": "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/"}, {"t": "Jornalismo e divulgação", "l": "Nacionale", "v": "Nacionale", "a": "2026", "u": "Nacionale", "p": "Uma prova de Riemann quebraria a criptografia? Não", "i": 0, "o": "Would a Riemann hypothesis proof break encryption? No. Here’s what it would change", "h": "https://www.nacionale.com/en/articles/would-riemann-hypothesis-proof-break-encryption-what-it-would-change-alpoge-claude"}, {"t": "Revista científica", "l": "Rivest e col.", "v": "Communications of the ACM", "a": "1978", "u": "Ron Rivest, Adi Shamir e Leonard Adleman", "p": "Um método para assinaturas digitais e chaves públicas", "i": 0, "o": "A method for obtaining digital signatures and public-key cryptosystems", "h": "https://doi.org/10.1145/359340.359342"}, {"t": "Revista científica", "l": "Miller", "v": "J. of Computer and System Sciences", "a": "1976", "u": "Gary L. Miller", "p": "A hipótese de Riemann e testes de primalidade", "i": 0, "o": "Riemann’s hypothesis and tests for primality", "h": "https://doi.org/10.1016/S0022-0000(76)80043-8"}, {"t": "Jornalismo e divulgação", "l": "Katwala", "v": "MIT Technology Review", "a": "2026", "u": "Amit Katwala", "p": "O avanço bombástico em criptografia não é tão grave assim", "i": 0, "o": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually", "h": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"}, {"t": "Preprint (sem revisão por pares)", "l": "Banks", "v": "arXiv", "a": "2026", "u": "William D. Banks", "p": "A prova Alpöge-Claude da hipótese de Riemann", "i": 0, "o": "The Alpöge-Claude proof of the Riemann hypothesis", "h": "https://arxiv.org/abs/2612.09198"}, {"t": "Jornalismo e divulgação", "l": "Wolpert", "v": "UCLA Magazine", "a": "2026", "u": "Stuart Wolpert", "p": "O Tao de Tao", "i": "img/10-terence-tao.jpg", "o": "The Tao of Tao", "h": "https://newsroom.ucla.edu/magazine/terence-tao-math-artificial-intelligence-alpha-research"}, {"t": "Enciclopédia", "l": "MacTutor", "v": "MacTutor, Univ. of St Andrews", "a": "s. d.", "u": "MacTutor", "p": "Biografia de Terence Tao", "i": 0, "o": "Terence Chi-Shen Tao", "h": "https://mathshistory.st-andrews.ac.uk/Biographies/Tao/"}, {"t": "Enciclopédia", "l": "Terence Tao", "v": "Wikipedia", "a": "2026", "u": "Vários autores", "p": "Terence Tao", "i": 0, "o": "Terence Tao", "h": "https://en.wikipedia.org/wiki/Terence_Tao"}, {"t": "Jornalismo e divulgação", "l": "Bernstein", "v": "Princeton Alumni Weekly", "a": "2019", "u": "Mark F. Bernstein", "p": "A mente de um matemático", "i": 0, "o": "Mind of a mathematician", "h": "https://paw.princeton.edu/article/mind-mathematician"}, {"t": "Revista científica", "l": "Carlisle", "v": "Anaesthesia", "a": "2021", "u": "J. B. Carlisle", "p": "Dados individuais falsos e ensaios clínicos “zumbis”", "i": 0, "o": "False individual patient data and zombie randomised controlled trials submitted to Anaesthesia", "h": "https://doi.org/10.1111/anae.15263"}, {"t": "Revista científica", "l": "Richardson e col.", "v": "PNAS", "a": "2025", "u": "Reese A. K. Richardson e colaboradores, Northwestern University", "p": "As organizações por trás da fraude científica são grandes e crescem rápido", "i": 0, "o": "The entities enabling scientific fraud at scale are large, resilient, and growing rapidly", "h": "https://doi.org/10.1073/pnas.2420092122"}, {"t": "Revista científica", "l": "Hao e col.", "v": "Nature", "a": "2026", "u": "Qianyue Hao, Fengli Xu, Yong Li e James Evans", "p": "A IA amplia o impacto do cientista, mas estreita o foco da ciência", "i": 0, "o": "Artificial intelligence tools expand scientists’ impact but contract science’s focus", "h": "https://doi.org/10.1038/s41586-025-09922-y"}, {"t": "Preprint (sem revisão por pares)", "l": "Nee e col.", "v": "arXiv", "a": "2026", "u": "Xiaoshn Nee, Haobo Zhong e Xiaomin Ni", "p": "A corrida do ouro da IA generativa na pesquisa teórica", "i": 0, "o": "The generative AI gold rush in theoretical and computational research", "h": "https://arxiv.org/abs/2609.04872"}], T={"Revista científica": "#1D6A96", "Preprint (sem revisão por pares)": "#A8330F", "Jornalismo e divulgação": "#2C6E49", "Enciclopédia": "#6B3F87"}, pop=document.getElementById('pop'); let fixo=null, sai;
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+  const est=document.getElementById('est');
+  F.forEach((f,i)=>{const a=el('a');a.href='#r'+(i+1);a.style.setProperty('--k',T[f.t]);a.style.setProperty('--h',(150+(i*37%5)*11)+'px');a.setAttribute('aria-label','Referência '+(i+1)+': '+f.o);a.append(el('span','',f.l),el('b','',String(i+1)));est.append(a)});
+  Object.entries(T).forEach(([n,c])=>{const l=el('li'),q=el('i');q.style.background=c;l.append(q,n);document.getElementById('cores').append(l)});
+  const fecha=()=>{pop.hidden=true;fixo=null};
+  const abre=a=>{
+    clearTimeout(sai);const n=+a.hash.slice(2),f=F[n-1];pop.style.setProperty('--k',T[f.t]);
+    const top=el('div','ptop');top.append(el('b','','['+n+'] '+f.v),el('span','',f.a));
+    const c=el('div','pcorpo');if(f.i){const m=el('img');m.src=f.i;m.alt='';c.append(m)}
+    const d=el('div');d.append(el('p','pt',f.o),el('p','pp',f.p),el('p','pa',f.u));c.append(d);
+    const ac=el('div','pac'),x=el('a','','Abrir documento'),y=el('a','','Ver na lista');x.href=f.h;y.href='#r'+n;y.onclick=fecha;ac.append(x,y);
+    pop.replaceChildren(top,c,ac);pop.hidden=false;
+    const r=(a.getClientRects()[0]),w=pop.offsetWidth,h=pop.offsetHeight,W=document.documentElement.clientWidth,tb=document.querySelector('.topo').offsetHeight;
+    pop.style.left=Math.max(10,Math.min(r.left+r.width/2-w/2,W-w-10))+'px';
+    pop.style.top=(r.top-h-10>tb?r.top-h-10:Math.min(r.bottom+10,innerHeight-h-10))+'px';
+  };
+  const solta=()=>{if(!fixo)sai=setTimeout(fecha,220)};
+  document.querySelectorAll('sup.c a,.est a').forEach(a=>{
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!fixo){abre(a);pop.style.pointerEvents=a.closest('.est')?'none':''}});
+    a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')solta()});
+    a.addEventListener('click',e=>{e.preventDefault();if(fixo===a){fecha();return}abre(a);pop.style.pointerEvents='';fixo=a;if(e.detail===0)pop.querySelector('.pac a').focus()});
+  });
+  pop.addEventListener('pointerenter',()=>clearTimeout(sai));pop.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')solta()});
+  document.addEventListener('click',e=>{if(fixo&&!e.target.closest('#pop,sup.c a,.est a'))fecha()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const v=fixo;fecha();v&&v.focus()}});
+  addEventListener('scroll',()=>{if(!pop.hidden)fecha()},{passive:true});
+  /* Seção atual no menu */
+  const as=[...document.querySelectorAll('.topo nav a')], nav=document.querySelector('.topo nav');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+    as.forEach(a=>{const on=a.hash==='#'+e.target.id; if(on){a.setAttribute('aria-current','true');nav.scrollLeft=a.offsetLeft-nav.offsetLeft-20}else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});
+  as.forEach(a=>io.observe(document.querySelector(a.hash)));
+}
+</script>
+</body>
+</html>
