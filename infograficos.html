@@ -205,7 +205,8 @@
   .card.destaque h2{ font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height:1.2; }
   .card.destaque .summary{ font-size:1rem; flex-grow:0; }
   .card.destaque .links a{ background: var(--accent2); color:#fff; padding:10px 18px; font-size:0.95rem; }
-  .card.destaque .links a:hover{ background: var(--ink); border-color: var(--ink); }
+  .card.destaque .links a + a{ background:#fff; color: var(--accent2); }
+  .card.destaque .links a:hover, .card.destaque .links a + a:hover{ color:#fff; background: var(--ink); border-color: var(--ink); }
   @media (max-width: 700px){
     .card.destaque{ grid-template-columns: minmax(0, 1fr); }
     .card.destaque .capa{ min-height:0; height:180px; }
@@ -299,7 +300,10 @@
      destaque: "Novo infográfico",          // texto do selo
      imagem: "html/info/varios/PASTA/img/arquivo.png",
      alt: "Descrição da imagem",
-   Para ele voltar a ser um card comum, apague essas três linhas.
+     posicao: "50% 50%",                    // opcional: que parte da imagem aparece
+   Para ele voltar a ser um card comum, apague essas linhas.
+   Só o infográfico mais novo fica em destaque: ao incluir outro no topo,
+   apague essas linhas do anterior.
 
    Tags em uso atualmente (reaproveite quando fizer sentido, para não
    fragmentar os filtros):
@@ -308,11 +312,29 @@
    Saúde Pública & Ambiental · Ferramentas Interativas
    ========================================================================= */
 
+// Capa do destaque atual, desenhada aqui mesmo: não precisa subir imagem.
+const quadros = (x, n) => Array.from({ length: 100 }, (_, i) =>
+  `<rect x="${x + i % 10 * 20}" y="${74 + Math.floor(i / 10) * 20}" width="16" height="16" rx="2.5" fill="${i < n ? '#ffd65c' : '#4a70cc'}"/>`).join('');
+const CAPA_IA_ENFMED = "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#1f4fbf"/>` +
+  quadros(96, 81) + quadros(348, 17) +
+  `<g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700"><g font-size="21"><text x="96" y="58">Medicina, EUA</text><text x="348" y="58">Enfermagem, EUA</text></g><g font-size="44"><text x="96" y="318">81%</text><text x="348" y="318">17%</text></g></g></svg>`);
+
 const INFOGRAFICOS = [
   {
     destaque: "Novo infográfico",
-    imagem: "html/info/varios/ia-matematica/img/01-asa-turbulencia.png",
-    alt: "Simulação do ar formando redemoinhos atrás da asa de um avião",
+    imagem: CAPA_IA_ENFMED,
+    alt: "Em cada 100 escolas médicas dos EUA, 81 têm IA no currículo obrigatório; em cada 100 programas de Enfermagem, 17 ensinam IA ou saúde digital",
+    posicao: "50% 50%",
+    title: "IA na graduação em Medicina e Enfermagem",
+    summary: "Como Hong Kong, Stanford, Harvard e Unicamp ensinam IA, o que dizem as diretrizes brasileiras e um caso simulado de telemonitoramento de feridas.",
+    tags: ["IA & Saúde", "Feridas Crônicas"],
+    links: [
+      { label: "Abrir infográfico", url: "https://petg10ufpel.github.io/petg10/html/info/varios/ia-enfmed/" },
+      { label: "Assistir ao vídeo (2 min)", url: "https://petg10ufpel.github.io/petg10/html/info/varios/ia-enfmed/ia-na-graduacao-em-saude.mp4" }
+    ]
+  },
+  {
     title: "A IA na fronteira da matemática",
     summary: "Da turbulência do avião às chaves digitais: o que a IA provou em 2026, como ela encontra dados inventados em artigos e o que isso ensina a quem cuida de feridas.",
     tags: ["Ciência & Tecnologia", "IA & Saúde", "Feridas Crônicas"],
@@ -695,7 +717,7 @@ function cardHTML(item){
   const linksHTML = item.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('');
   if (item.destaque) return `
     <article class="card destaque" style="--accent-card:${colorForTags(item.tags)}">
-      <a class="capa" href="${item.links[0].url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${item.imagem}" alt="${item.alt}"></a>
+      <a class="capa" href="${item.links[0].url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${item.imagem}" alt="${item.alt}"${item.posicao ? ` style="object-position:${item.posicao}"` : ''}></a>
       <div class="corpo">
         <p class="selo">${item.destaque}</p>
         <h2>${item.title}</h2>
